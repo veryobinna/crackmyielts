@@ -1,101 +1,100 @@
-import Image from "next/image";
+import Link from 'next/link'
+import Navigation from '../components/Navigation'
+import Pricing from '../components/Pricing'
+import Testimonials from '../components/Testimonials'
+import Footer from '../components/Footer'
+import FAQ from '../components/FAQ'
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <>
+      <Navigation />
+      <main className="pt-16">
+        {/* Hero Section */}
+        <section className="relative bg-gradient-to-b from-primary/10 to-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+            <div className="text-center">
+              <h1 className="text-5xl sm:text-6xl font-bold text-text animate-fade-in">
+                Master the IELTS with Confidence
+              </h1>
+              <p className="mt-6 text-xl sm:text-2xl text-text/80 max-w-3xl mx-auto">
+                Achieve your target score with our AI-powered platform. Just like Duolingo, but specifically designed for IELTS success.
+              </p>
+              <div className="mt-10 flex items-center justify-center gap-4">
+                <Link 
+                  href="/signup"
+                  className="px-8 py-4 rounded-full bg-primary text-white font-semibold text-lg shadow-lg hover:bg-primary/90 transform hover:scale-105 transition-all duration-200"
+                >
+                  Start Free Trial
+                </Link>
+                <Link
+                  href="#features"
+                  className="px-8 py-4 rounded-full bg-white text-primary font-semibold text-lg shadow-lg hover:bg-gray-50 transform hover:scale-105 transition-all duration-200"
+                >
+                  Learn More
+                </Link>
+              </div>
+            </div>
+          </div>
+          
+          {/* Decorative background elements */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className="absolute -top-40 -right-32 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+            <div className="absolute -bottom-40 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+          </div>
+        </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+        {/* Features Section */}
+        <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-bold text-center text-text mb-16">
+              Everything You Need to Succeed
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {features.map((feature, index) => (
+                <div 
+                  key={index}
+                  className="p-6 rounded-2xl bg-background hover:shadow-lg transition-all duration-200 transform hover:-translate-y-1"
+                >
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-2xl">
+                    {feature.icon}
+                  </div>
+                  <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-text/70">{feature.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Pricing />
+        <Testimonials />
+        <FAQ />
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+      <Footer />
+    </>
+  )
 }
+
+const features = [
+  {
+    title: "Adaptive Learning",
+    description: "Personalized study plans that adapt to your progress and learning style",
+    icon: "🎯"
+  },
+  {
+    title: "AI-Powered Scoring",
+    description: "Get instant, detailed feedback on your writing and speaking tasks",
+    icon: "🤖"
+  },
+  {
+    title: "Exam Simulations",
+    description: "Practice with realistic exam conditions and timing",
+    icon: "📝"
+  },
+  {
+    title: "All IELTS Modules",
+    description: "Complete coverage of Writing, Reading, Listening, and Speaking",
+    icon: "📚"
+  }
+]
