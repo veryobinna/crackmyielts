@@ -1,19 +1,58 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { useWritingContext } from '@/context/WritingContext'
-import { getWritingTask } from '@/services/writingService'
+
+// Mock data for writing hints
+const writingHints = {
+  'task1': [
+    { type: 'vocabulary', text: 'Consider using comparative terms like "significantly", "markedly", "slight increase"' },
+    { type: 'structure', text: 'Remember to include an overview paragraph' },
+    { type: 'phrases', text: 'Use "The graph shows/illustrates" to introduce your response' }
+  ],
+  'task2': [
+    { type: 'vocabulary', text: 'Use academic vocabulary like "moreover", "however", "consequently"' },
+    { type: 'structure', text: 'Include clear topic sentences for each paragraph' },
+    { type: 'phrases', text: 'Support your arguments with specific examples' }
+  ]
+}
+
+// Keywords to highlight (mock grammar check)
+const keywordsToHighlight = [
+  'however',
+  'therefore',
+  'moreover',
+  'consequently',
+  'furthermore',
+  'nevertheless',
+  'although',
+  'despite'
+]
 
 interface WritingEditorProps {
   examType: string
   taskType: string
-  topic: any 
+  topic: any
 }
 
 export function WritingEditor({ examType, taskType, topic }: WritingEditorProps) {
   const [essay, setEssay] = useState('')
   const [localTimeRemaining, setLocalTimeRemaining] = useState(0)
   const writingContext = useWritingContext()
+  const editorRef = useRef<HTMLTextAreaElement>(null)
+
+  // Memoized statistics
+  const stats = useMemo(() => {
+    const words = essay.trim().split(/\s+/).filter(Boolean)
+    return {
+      wordCount: words.length,
+      charCount: essay.length,
+      // Mock grammar check - just count keywords
+      academicPhrases: keywordsToHighlight.reduce((count, word) => 
+        count + (essay.toLowerCase().match(new RegExp(word, 'g')) || []).length, 0
+      )
+    }
+  }, [essay])
 
   useEffect(() => {
     if (writingContext) {
@@ -32,7 +71,7 @@ export function WritingEditor({ examType, taskType, topic }: WritingEditorProps)
     }
   }, [localTimeRemaining, writingContext])
 
-  const handleEssayChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+  const handleEditorChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setEssay(e.target.value)
   }
 
@@ -41,15 +80,18 @@ export function WritingEditor({ examType, taskType, topic }: WritingEditorProps)
   }
 
   const timeRemaining = writingContext ? writingContext.timeRemaining : localTimeRemaining
+  const hints = writingHints[taskType as keyof typeof writingHints] || []
 
   return (
     <div className="space-y-6">
+      {/* Timer Section */}
       <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
         <div className="text-lg font-medium text-text">
           Time Remaining: {Math.floor(timeRemaining / 60)}:{(timeRemaining % 60).toString().padStart(2, '0')}
         </div>
       </div>
 
+      {/* Topic Section */}
       <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-semibold text-text">{topic.title}</h2>
@@ -72,19 +114,67 @@ export function WritingEditor({ examType, taskType, topic }: WritingEditorProps)
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-        <textarea
-          value={essay}
-          onChange={handleEssayChange}
-          placeholder="Start writing your response here..."
-          className="w-full h-96 p-4 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
-        />
-        <div className="mt-2 text-sm text-text/70">
-          Word count: {essay.trim().split(/\s+/).filter(Boolean).length}
+      {/* Writing Section with Side Hints */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Main Editor Section - Takes up 2/3 of the space */}
+        <div className="lg:col-span-2 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+          {/* Editor */}
+          <textarea
+            ref={editorRef}
+            value={essay}
+            onChange={handleEditorChange}
+            className="w-full min-h-[calc(100vh-24rem)] p-4 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none font-sans text-base leading-relaxed"
+            placeholder="Start writing your response here..."
+          />
+          
+          {/* Statistics */}
+          <div className="mt-4 flex gap-4 text-sm text-text/70">
+            <div>Words: {stats.wordCount}</div>
+            <div>Characters: {stats.charCount}</div>
+            <div>Academic Phrases Used: {stats.academicPhrases}</div>
+          </div>
+        </div>
+
+        {/* Hints Section - Takes up 1/3 of the space */}
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 lg:h-[calc(100vh-24rem)] overflow-y-auto">
+          <h3 className="text-lg font-medium text-text mb-4">Writing Hints</h3>
+          <div className="space-y-3">
+            {hints.map((hint, index) => (
+              <div key={index} className="flex flex-col gap-2 p-3 rounded-lg bg-gray-50">
+                <span className={`self-start px-2 py-1 rounded text-sm ${
+                  hint.type === 'vocabulary' ? 'bg-blue-100 text-blue-800' :
+                  hint.type === 'structure' ? 'bg-purple-100 text-purple-800' :
+                  'bg-green-100 text-green-800'
+                }`}>
+                  {hint.type}
+                </span>
+                <p className="text-text/80 text-sm">{hint.text}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Additional Resources Section */}
+          <div className="mt-6 pt-6 border-t border-gray-200">
+            <h4 className="text-md font-medium text-text mb-3">Quick Tips</h4>
+            <ul className="space-y-2 text-sm text-text/80">
+              <li className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary"></span>
+                Stay on topic and address all parts of the question
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary"></span>
+                Use clear paragraph structure
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary"></span>
+                Aim for 250+ words for Task 2
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <div className="flex justify-end">
+      <div className="flex justify-end mt-6">
         <button
           className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
           onClick={() => {/* Handle submission */}}
