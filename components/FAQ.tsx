@@ -8,7 +8,7 @@ const faqs = [
     answer: 'Our AI scoring system analyzes your writing and speaking responses using advanced natural language processing. It evaluates your work based on official IELTS criteria including task achievement, coherence, vocabulary, and grammar.',
   },
   {
-    question: 'Is IELTS Prep Pro suitable for both Academic and General Training?',
+    question: 'Is CrackMyIELTS suitable for both Academic and General Training?',
     answer: 'Yes! We offer comprehensive preparation materials and practice tests for both IELTS Academic and General Training modules. You can choose your test type when you sign up.',
   },
   {
@@ -40,7 +40,7 @@ export default function FAQ() {
             Frequently Asked Questions
           </h2>
           <p className="text-xl text-text/70 mb-16">
-            Everything you need to know about IELTS Prep Pro
+            Everything you need to know about CrackMyIELTS
           </p>
         </div>
 

@@ -2,10 +2,17 @@
 
 import { useSession } from 'next-auth/react'
 import { redirect } from 'next/navigation'
+import Sidebar from '@/components/dashboard/Sidebar'
+import { useState } from 'react'
 import Image from 'next/image'
 
-export default function Dashboard() {
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   const { data: session, status } = useSession()
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
 
   if (status === 'loading') {
     return (
@@ -28,15 +35,13 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-8">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-3xl font-bold text-text">
-          Welcome, {session?.user?.name}!
-        </h1>
-        <p className="mt-2 text-text/70">
-          Your IELTS preparation journey starts here.
-        </p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
+      <main className={`pt-6 transition-all duration-300 ${isSidebarOpen ? 'ml-64' : 'ml-20'}`}>
+        <div className="px-6">
+          {children}
+        </div>
+      </main>
     </div>
   )
 }

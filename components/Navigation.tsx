@@ -29,13 +29,13 @@ export default function Navigation() {
             <Link href="#testimonials" className="text-text hover:text-primary transition-colors">Testimonials</Link>
             <Link href="#faq" className="text-text hover:text-primary transition-colors">FAQ</Link>
             <Link 
-              href="/login" 
+              href="/auth/login" 
               className="text-primary hover:text-primary/80 transition-colors"
             >
               Log in
             </Link>
             <Link 
-              href="/signup"
+              href="/auth/register"
               className="px-4 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors"
             >
               Get Started
@@ -96,14 +96,14 @@ export default function Navigation() {
               FAQ
             </Link>
             <Link 
-              href="/login"
+              href="/auth/login"
               className="block px-3 py-2 text-primary hover:text-primary/80 transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               Log in
             </Link>
             <Link 
-              href="/signup"
+              href="/auth/register"
               className="block px-3 py-2 text-center rounded-full bg-primary text-white hover:bg-primary/90 transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
