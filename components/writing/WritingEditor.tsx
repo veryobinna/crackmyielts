@@ -141,56 +141,111 @@ export function WritingEditor({ examType, taskType, topic }: WritingEditorProps)
 
   const renderHighlightedText = () => {
     if (!feedback) return essay;
-
-    // Split the essay into paragraphs
+  
     const paragraphs = essay.split('\n\n');
     
-    return paragraphs.map((paragraph, pIndex) => {
+    const processedParagraphs = paragraphs.map((paragraph, pIndex) => {
       let result = paragraph;
       let offset = 0;
       
       const paragraphStart = essay.indexOf(paragraph);
-      const paragraphEnd = paragraphStart + paragraph.length;
+      
       const relevantHighlights = feedback.highlights
         .filter(h => {
           const highlightStart = h.index;
           const highlightEnd = h.index + h.length;
-          return highlightStart >= paragraphStart && highlightEnd <= paragraphEnd;
+          return highlightStart >= paragraphStart && 
+                 highlightEnd <= (paragraphStart + paragraph.length);
         })
         .sort((a, b) => a.index - b.index);
-
-      // Apply highlights
+  
       relevantHighlights.forEach(highlight => {
         const localIndex = highlight.index - paragraphStart;
         const before = result.slice(0, localIndex + offset);
-        const highlighted = result.slice(localIndex + offset, localIndex + highlight.length + offset);
+        const highlighted = result.slice(
+          localIndex + offset, 
+          localIndex + highlight.length + offset
+        );
         const after = result.slice(localIndex + highlight.length + offset);
-
-        result = `${before}<span class="relative inline-block">
-          <span
-            class="${
-              highlight.severity === 'major' ? 'bg-red-200/80' : 'bg-yellow-200/80'
-            } cursor-help rounded px-1 border-b-2 ${
-              highlight.severity === 'major' ? 'border-red-400' : 'border-yellow-400'
-            }"
-            data-tooltip-id="tooltip-template"
-            data-tooltip-content="Suggestion: ${highlight.suggestion.replace(/"/g, '&quot;')}"
+  
+        const severityColors = {
+          critical: 'bg-red-200 border-red-400',
+          major: 'bg-yellow-200 border-yellow-400',
+          minor: 'bg-blue-200 border-blue-400'
+        };
+  
+        const highlightedText = `
+          <span 
+            class="relative inline-group"
+            data-tooltip-id="correction-tooltip"
+            data-tooltip-content="${highlight.suggestion.replace(/"/g, '&quot;')}"
           >
-            ${highlighted}
+            <span class="${severityColors[highlight.severity]} cursor-help rounded px-1 border-b-2">
+              ${highlighted}
+            </span>
           </span>
-          <span class="absolute -right-5 top-1/2 -translate-y-1/2 text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
-              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd" />
-            </svg>
-          </span>
-        </span>${after}`;
-
-        offset += highlighted.length + 400;
+        `;
+  
+        result = before + highlightedText + after;
+        offset += highlightedText.length - highlighted.length;
       });
-
-      return `<p class="mb-4">${result}</p>`;
-    }).join('');
+  
+      return `<p class="mb-6">${result}</p>`;
+    });
+  
+    return processedParagraphs.join('\n');
   };
+
+  // const renderFeedback = () => {
+  //   if (!feedback) return null;
+  
+  //   return (
+  //     <div className="mt-6 space-y-6">
+  //       <div className="grid grid-cols-2 gap-4">
+  //         {Object.entries(feedback.bandScores).map(([category, score]) => (
+  //           <div key={category} className="p-4 bg-gray-50 rounded-lg">
+  //             <h5 className="font-medium text-sm mb-2">
+  //               {category.split(/(?=[A-Z])/).join(' ')}
+  //             </h5>
+  //             <div className="flex items-center gap-2">
+  //               <div className="text-2xl font-bold text-primary">{score}</div>
+  //               <div className="w-full bg-gray-200 rounded-full h-2">
+  //                 <div
+  //                   className="bg-primary rounded-full h-2"
+  //                   style={{ width: `${(score / 9) * 100}%` }}
+  //                 ></div>
+  //               </div>
+  //             </div>
+  //           </div>
+  //         ))}
+  //       </div>
+  
+  //       <div className="space-y-4">
+  //         {['grammar', 'vocabulary', 'coherence', 'taskResponse'].map(category => (
+  //           <div key={category} className="p-4 bg-gray-50 rounded-lg">
+  //             <h5 className="font-medium text-sm mb-2">
+  //               {category.charAt(0).toUpperCase() + category.slice(1)}
+  //             </h5>
+  //             <p className="text-sm text-gray-600">{feedback.feedback[category]}</p>
+  //           </div>
+  //         ))}
+  //       </div>
+  
+  //       <div className="p-4 bg-gray-50 rounded-lg">
+  //         <h5 className="font-medium text-sm mb-2">Key Improvements</h5>
+  //         <ul className="space-y-2">
+  //           {feedback.feedback.improvements.map((improvement, index) => (
+  //             <li key={index} className="flex items-start gap-2 text-sm text-gray-600">
+  //               <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0"></span>
+  //               <span>{improvement}</span>
+  //             </li>
+  //           ))}
+  //         </ul>
+  //       </div>
+  //     </div>
+  //   );
+  // };
+  
 
   const renderCleanVersion = () => {
     if (!feedback?.correctedText) return essay;
@@ -328,8 +383,16 @@ export function WritingEditor({ examType, taskType, topic }: WritingEditorProps)
                     <p className="text-sm text-gray-600">{feedback.feedback.coherence}</p>
                   </div>
                   <div className="p-4 bg-gray-50 rounded-lg">
+                    <h5 className="font-medium text-sm mb-2">Task Response</h5>
+                    <p className="text-sm text-gray-600">{feedback.feedback.taskResponse}</p>
+                  </div>
+                  <div className="p-4 bg-gray-50 rounded-lg">
                     <h5 className="font-medium text-sm mb-2">Overall</h5>
                     <p className="text-sm text-gray-600">{feedback.feedback.overall}</p>
+                  </div> 
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <h5 className="font-medium text-sm mb-2">Suggestions</h5>
+                    <p className="text-sm text-gray-600">{feedback.feedback.improvements}</p>
                   </div>
                 </div>
               </div>
@@ -413,18 +476,19 @@ export function WritingEditor({ examType, taskType, topic }: WritingEditorProps)
         </div>
       </div>
       <Tooltip
-        id="tooltip-template"
-        className="z-50 max-w-sm !bg-gray-900 !text-white !px-4 !py-3 !rounded-lg !shadow-lg !opacity-100"
-        place="top"
-        delayShow={200}
-        clickable={true}
-        style={{
-          backgroundColor: '#1f2937',
-          fontSize: '0.875rem',
-          lineHeight: '1.25rem',
-          zIndex: 1000,
-        }}
-      />
+      id="correction-tooltip"
+      className="z-50 max-w-sm !bg-gray-900 !text-white !px-4 !py-3 !rounded-lg !shadow-lg !opacity-100"
+      place="top"
+      delayShow={100}
+      delayHide={100}
+      clickable={true}
+      style={{
+        backgroundColor: '#1f2937',
+        fontSize: '0.875rem',
+        lineHeight: '1.25rem',
+        zIndex: 1000,
+      }}
+    />
     </div>
   )
 }

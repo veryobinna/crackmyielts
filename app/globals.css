@@ -41,3 +41,18 @@ body {
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Add to your global CSS or component styles */
+.writing-content p {
+  margin-bottom: 1.5em;
+  line-height: 1.8;
+}
+
+.writing-content .inline-group {
+  position: relative;
+  display: inline-block;
+}
+
+.writing-content .inline-group:hover {
+  cursor: help;
+}

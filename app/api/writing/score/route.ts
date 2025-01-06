@@ -8,7 +8,7 @@ import { authOptions } from '@/lib/auth'
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!)
 
 // Prompt template for IELTS scoring
-const SCORING_PROMPT = `You are an expert IELTS examiner. Analyze the following IELTS writing task and provide detailed feedback. Focus on specific words, phrases, and sentences that need improvement.
+const SCORING_PROMPT = `You are an expert IELTS examiner. Analyze the following IELTS writing task and provide detailed feedback. 
 
 Task Type: {taskType}
 Exam Type: {examType}
@@ -16,40 +16,69 @@ Exam Type: {examType}
 Essay:
 {essay}
 
-IMPORTANT: Return ONLY a JSON object with no markdown formatting, code blocks, or additional text. Follow these rules strictly:
+IMPORTANT: Return a JSON object with:
+1. score: An IELTS band score (between 0-9)
+2. correctedText: A high-scoring (Band 7.5+) version of the essay that:
+   - Maintains the original ideas and arguments
+   - Uses advanced vocabulary and complex structures
+   - Follows proper IELTS format
+   - Demonstrates academic writing style
+3. highlights: An array of corrections for:
+   - Grammar errors
+   - Word choice improvements
+   - Style suggestions
+   - Repetitive words/phrases
+   - Weak expressions
+   - Missing transitions
+   Each highlight should include:
+   - index: Starting position in original text
+   - length: Length of highlighted text
+   - severity: "critical" (grammar/structure) | "major" (word choice/style) | "minor" (suggestions)
+   - type: "grammar" | "vocabulary" | "style" | "coherence" | "repetition"
+   - original: The original text
+   - suggestion: Clear, specific improvement
+4. feedback: Detailed feedback object with:
+   - grammar: Analysis of grammatical structures
+   - vocabulary: Assessment of word choice and academic vocabulary
+   - coherence: Evaluation of paragraph organization and transitions
+   - taskResponse: How well the task requirements were met
+   - overall: Overall evaluation
+   - improvements: Key areas for improvement
+   - bandScores: Object with individual scores for:
+     - taskAchievement
+     - coherenceAndCohesion
+     - lexicalResource
+     - grammaticalRange
 
-1. In the correctedText field:
-   - Maintain the exact same paragraph structure as the original essay
-   - Make all necessary corrections to improve the writing
-   - Separate paragraphs with double newlines (\n\n)
-
-2. In the highlights array:
-   - Only highlight specific words, phrases, or sentences that need improvement
-   - Provide clear, actionable suggestions for each highlight
-   - Use precise index and length values to target exact portions of text
-   - Mark major grammar/structure issues as "major" severity
-   - Mark minor improvements (style, word choice) as "minor" severity
-
-Return the response in this exact format:
+Format the response exactly as:
 {
   "score": number,
-  "correctedText": "string with corrections and preserved paragraph structure",
+  "correctedText": "string",
   "highlights": [
     {
       "index": number,
       "length": number,
-      "severity": "minor" or "major",
-      "suggestion": "Specific suggestion for improvement"
+      "severity": "critical" | "major" | "minor",
+      "type": "grammar" | "vocabulary" | "style" | "coherence" | "repetition",
+      "original": "string",
+      "suggestion": "string"
     }
   ],
   "feedback": {
-    "grammar": "Detailed grammar feedback",
-    "vocabulary": "Vocabulary usage feedback",
-    "coherence": "Structure and coherence feedback",
-    "overall": "Overall assessment"
+    "grammar": "string",
+    "vocabulary": "string",
+    "coherence": "string",
+    "taskResponse": "string",
+    "overall": "string",
+    "improvements": ["string"],
+    "bandScores": {
+      "taskAchievement": number,
+      "coherenceAndCohesion": number,
+      "lexicalResource": number,
+      "grammaticalRange": number
+    }
   }
 }`
-
 // Helper function to extract JSON from potential markdown response
 // Helper function to extract JSON from potential markdown response
 function extractJsonFromResponse(text: string): any {
