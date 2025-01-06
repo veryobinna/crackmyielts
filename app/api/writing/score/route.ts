@@ -8,10 +8,7 @@ import { authOptions } from '@/lib/auth'
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!)
 
 // Prompt template for IELTS scoring
-const SCORING_PROMPT = `You are an expert IELTS examiner. Analyze the following IELTS writing task and provide:
-1. A score (0-9, can use .5 increments)
-2. Detailed feedback with specific corrections
-3. Identify grammar, vocabulary, and structural issues
+const SCORING_PROMPT = `You are an expert IELTS examiner. Analyze the following IELTS writing task and provide detailed feedback. Focus on specific words, phrases, and sentences that need improvement.
 
 Task Type: {taskType}
 Exam Type: {examType}
@@ -19,23 +16,37 @@ Exam Type: {examType}
 Essay:
 {essay}
 
-IMPORTANT: Return ONLY a JSON object with no markdown formatting, code blocks, or additional text. The response should be a raw JSON object in this exact format:
+IMPORTANT: Return ONLY a JSON object with no markdown formatting, code blocks, or additional text. Follow these rules strictly:
+
+1. In the correctedText field:
+   - Maintain the exact same paragraph structure as the original essay
+   - Make all necessary corrections to improve the writing
+   - Separate paragraphs with double newlines (\n\n)
+
+2. In the highlights array:
+   - Only highlight specific words, phrases, or sentences that need improvement
+   - Provide clear, actionable suggestions for each highlight
+   - Use precise index and length values to target exact portions of text
+   - Mark major grammar/structure issues as "major" severity
+   - Mark minor improvements (style, word choice) as "minor" severity
+
+Return the response in this exact format:
 {
   "score": number,
-  "correctedText": "string with corrections",
+  "correctedText": "string with corrections and preserved paragraph structure",
   "highlights": [
     {
       "index": number,
       "length": number,
       "severity": "minor" or "major",
-      "suggestion": "string"
+      "suggestion": "Specific suggestion for improvement"
     }
   ],
   "feedback": {
-    "grammar": "string",
-    "vocabulary": "string",
-    "coherence": "string",
-    "overall": "string"
+    "grammar": "Detailed grammar feedback",
+    "vocabulary": "Vocabulary usage feedback",
+    "coherence": "Structure and coherence feedback",
+    "overall": "Overall assessment"
   }
 }`
 
@@ -88,40 +99,40 @@ export async function POST(req: Request) {
       )
     }
 
-    // Generate prompt with actual values
+    // Generate the prompt with the essay details
     const prompt = SCORING_PROMPT
       .replace('{taskType}', taskType)
       .replace('{examType}', examType)
       .replace('{essay}', essay)
 
-    // Get Gemini model
+    // Get response from Gemini
     const model = genAI.getGenerativeModel({ model: 'gemini-pro' })
-
-    // Generate response
     const result = await model.generateContent(prompt)
     const response = result.response
     const text = response.text()
+    
+    console.log('Raw AI response:', text)
 
-    // Parse the JSON response
-    const aiResponse = extractJsonFromResponse(text)
+    // Parse the response
+    const scoringResponse = extractJsonFromResponse(text)
+    console.log('Parsed response:', scoringResponse)
 
-    // Validate the response structure
-    if (!aiResponse.score || !aiResponse.correctedText || !Array.isArray(aiResponse.highlights) || !aiResponse.feedback) {
-      console.error('Invalid AI response structure:', aiResponse)
-      throw new Error('Invalid AI response structure')
+    // Validate response structure
+    if (!scoringResponse || !scoringResponse.score || !scoringResponse.correctedText || !Array.isArray(scoringResponse.highlights)) {
+      console.error('Invalid response structure:', scoringResponse)
+      throw new Error('Invalid response structure')
     }
 
-    // Store the submission in the database
+    // Save submission to database
     await createWritingSubmission({
       userId: session.user.id,
+      essay,
       examType,
       taskType,
-      essay,
-      scoringResponse: aiResponse,
+      scoringResponse,
     })
 
-    // Return formatted response
-    return NextResponse.json(aiResponse)
+    return NextResponse.json(scoringResponse)
   } catch (error) {
     console.error('Error scoring essay:', error)
     return NextResponse.json(
