@@ -1,6 +1,11 @@
-import { prisma } from '@/lib/prisma'
-import type { ScoringResponse } from '@/types/writing'
+// lib/db/writing.ts
 
+import { prisma } from '@/lib/prisma';
+import type { ScoringResponse } from '@/types/writing';
+
+/**
+ * Creates a new writing submission in the database.
+ */
 export async function createWritingSubmission({
   userId,
   examType,
@@ -8,11 +13,11 @@ export async function createWritingSubmission({
   essay,
   scoringResponse,
 }: {
-  userId: string
-  examType: string
-  taskType: string
-  essay: string
-  scoringResponse: ScoringResponse
+  userId: string;
+  examType: string;
+  taskType: string;
+  essay: string;
+  scoringResponse: ScoringResponse;
 }) {
   return prisma.writingSubmission.create({
     data: {
@@ -24,10 +29,14 @@ export async function createWritingSubmission({
       correctedText: scoringResponse.correctedText,
       highlights: scoringResponse.highlights,
       feedback: scoringResponse.feedback,
+      htmlCorrections: scoringResponse.htmlCorrections, // New field added
     },
-  })
+  });
 }
 
+/**
+ * Retrieves all writing submissions for a specific user.
+ */
 export async function getUserWritingSubmissions(userId: string) {
   return prisma.writingSubmission.findMany({
     where: {
@@ -36,13 +45,16 @@ export async function getUserWritingSubmissions(userId: string) {
     orderBy: {
       createdAt: 'desc',
     },
-  })
+  });
 }
 
+/**
+ * Retrieves a single writing submission by its ID.
+ */
 export async function getWritingSubmission(id: string) {
   return prisma.writingSubmission.findUnique({
     where: {
       id,
     },
-  })
+  });
 }

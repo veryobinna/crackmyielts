@@ -53,4 +53,5 @@ export interface ScoringResponse {
   correctedText: string;
   highlights: Highlight[];
   feedback: Feedback;
+  htmlCorrections: string;
 }
