@@ -1,0 +1,33 @@
+```json
+{
+  "score": 4.5,
+  "correctedText": "It is unfortunately true that crime is increasing in many countries worldwide, and the reasons for this are complex.
+
+Firstly, there has been a decline in the use of corporal punishment for minor offenses. In the past, children who misbehaved were often subjected to physical discipline, which served as a deterrent to future wrongdoing. However, today, corporal punishment is widely considered to be an outdated and ineffective form of discipline, and it is rarely used. As a result, some children may not be learning the importance of respecting authority and following rules, which can lead them to engage in criminal behavior later in life.
+
+Another factor contributing to the rise in crime is the influence of television. Children who watch excessive amounts of television may be exposed to violent and criminal content, which can desensitize them to violence and make them more likely to commit crimes themselves. Additionally, television can promote materialism and consumerism, which can lead to feelings of envy and resentment that can motivate individuals to turn to crime.
+
+Addressing the issue of rising crime will require a multi-faceted approach involving government, parents, and teachers. Government policies should focus on providing support for families and communities, as well as on investing in education and social programs that can help to prevent crime. Parents need to take an active role in their children's lives, setting clear rules and expectations, and providing them with guidance and support. Teachers can also play a vital role by creating a positive and supportive learning environment, and by teaching children the importance of empathy, respect, and responsibility.",
+  "feedback": {
+    "grammar": "The essay contains numerous errors in grammar and sentence structure, such as incorrect verb tenses, subject-verb agreement issues, and missing articles.",
+    "vocabulary": "The vocabulary used is limited and repetitive, with the essay relying heavily on informal and colloquial language.",
+    "coherence": "The essay lacks a clear and logical structure, with ideas presented in a disjointed and haphazard manner.",
+    "taskResponse": "The essay addresses the topic and provides some relevant ideas, but it does not fully explore the causes and solutions to the problem of rising crime.",
+    "overall": "Overall, the essay is poorly written and does not meet the expectations of a Band 7+ response. It contains numerous errors in grammar, vocabulary, and coherence, and it does not fully address the task requirements.",
+    "improvements": [
+      "Use more formal and academic language, avoiding informal and colloquial expressions.",
+      "Pay attention to grammar and sentence structure, ensuring that verbs agree with subjects, tenses are used correctly, and articles are used appropriately.",
+      "Organize the essay into clear paragraphs, each with a topic sentence and supporting ideas.",
+      "Expand on the ideas presented in the essay, providing more detail and examples to support the arguments.",
+      "Use a variety of vocabulary and avoid repetition."
+    ],
+    "bandScores": {
+      "taskAchievement": 4.5,
+      "coherenceAndCohesion": 4.0,
+      "lexicalResource": 4.0,
+      "grammaticalRange": 4.0
+    }
+  },
+  "htmlCorrections": "<p>It is unfortunately  <span class=\"error-text error-critical correction-group\" data-tooltip=\"Adverb placement\">true</span> <span class=\"correction-text correction-group\" data-tooltip=\"Adverb placement\">true that</span> crime is increasing in many countries worldwide, and the reasons for this are complex.</p>\n\n<p>Firstly, there has been a <span class=\"error-text error-major correction-group\" data-tooltip=\"Tense\">decline</span> in the use of corporal punishment for minor offenses. In the past, children who misbehaved were often subjected to physical discipline, which served as a deterrent to future wrongdoing. However, today, corporal punishment is widely considered to be an outdated and ineffective form of discipline, and it is rarely used. As a result, some children may not be learning the importance of respecting authority and following rules, which can lead them to engage in <span class=\"error-text error-critical correction-group\" data-tooltip=\"Grammatical error\">criminal</span> <span class=\"correction-text correction-group\" data-tooltip=\"Grammatical error\">crime</span> later in life.</p>\n\n<p>Another factor contributing to the rise in crime is the influence of television. Children who watch excessive amounts of television may be exposed to violent and criminal content, which can desensitize them to violence and make them more likely to commit crimes themselves. Additionally, television can promote materialism and consumerism, which can lead to feelings of envy and resentment that can motivate individuals to turn to crime.</p>\n\n<p>Addressing the issue of rising crime will require a <span class=\"error-text error-minor correction-group\" data-tooltip=\"Word choice\">multi-faceted</span> approach involving government, parents, and teachers. Government policies should focus on providing support for families and communities, as well as on investing in <span class=\"error-text error-critical correction-group\" data-tooltip=\"Typo\">education</span> <span class=\"correction-text correction-group\" data-tooltip=\"Typo\">education and</span> social programs that can help to prevent crime. Parents need to take an active role in their children's lives, setting clear rules and expectations, and providing them with guidance and support. Teachers can also play a vital role by creating a positive and supportive learning environment, and by teaching children the importance of empathy, respect, and responsibility.</p>"
+}
+```

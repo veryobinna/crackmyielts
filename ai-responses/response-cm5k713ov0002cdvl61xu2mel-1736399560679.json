@@ -1,0 +1,42 @@
+```json
+{
+  "score": 1.5,
+  "correctedText": "Yes, it is true that crime is going up every day in many countries. I cannot even deny it. Even in my country, crime is going up.\n\nThe reason why crime is going up is because small children are not being flogged any more. Small children mess up and go scot-free. No flogging, imagine. In our days, we were flogged when we messed up, that is why we grew up well-behaved.\n\nAnother reason why crime is going up is because of television. Small children watch television and learn bad things from it.\n\nGovernments, teachers, and parents need to start flogging small children so that they can behave. As they do this, crime will reduce.",
+  "feedback": {
+    "grammar": {
+      "score": 1,
+      "comment": "The essay contains many grammatical errors, including incorrect verb tenses, subject-verb agreement issues, and missing prepositions."
+    },
+    "vocabulary": {
+      "score": 1,
+      "comment": "The essay uses very limited vocabulary, with many repeated words and phrases."
+    },
+    "coherence": {
+      "score": 1,
+      "comment": "The essay lacks coherence, with ideas presented in a disorganised and illogical manner."
+    },
+    "taskResponse": {
+      "score": 1.5,
+      "comment": "The essay does not fully address the task prompt and provides only superficial reasons for the increase in crime."
+    },
+    "overall": {
+      "score": 1.5,
+      "comment": "The essay demonstrates a very limited command of English and does not meet the requirements of the task."
+    },
+    "improvements": [
+      "Use correct grammar and syntax.",
+      "Expand vocabulary and use more varied language.",
+      "Organise ideas logically and coherently.",
+      "Develop ideas more fully and provide evidence to support claims.",
+      "Proofread carefully for errors."
+    ],
+    "bandScores": {
+      "taskAchievement": 1,
+      "coherenceAndCohesion": 1,
+      "lexicalResource": 1,
+      "grammaticalRange": 1
+    }
+  },
+  "htmlCorrections": "<p>Yes, it is true that crime is going up every day in many countries. I cannot even deny it. Even in my country, crime is going up.</p>\n\n<p>The reason why crime is going up is because small children are not being flogged any more. Small children mess up and go scot-free. No flogging, imagine. In our days, we were <span class=\"error-text error-major correction-group\" data-tooltip=\"Incorrect verb tense\">flogged</span> when we messed up, <span class=\"error-text error-major correction-group\" data-tooltip=\"Incorrect subject-verb agreement\">that is why we grew up well-behaved</span>.</p>\n\n<p>Another reason why crime is going up is because of television. Small children watch television and learn bad things from it.</p>\n\n<p>Governments, teachers, and parents need to start <span class=\"error-text error-major correction-group\" data-tooltip=\"Incorrect verb tense\">flogging</span> small children so that they can behave. As they do this, crime will reduce.</p>"
+}
+```

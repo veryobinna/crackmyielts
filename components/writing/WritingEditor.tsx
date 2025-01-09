@@ -1,11 +1,16 @@
+// app/components/WritingEditor.tsx
+
 "use client";
 
 import { useRouter } from "next/navigation";
 import { useState, useEffect, useMemo, useRef } from "react";
+import DOMPurify from "dompurify"; // Import DOMPurify for sanitizing HTML
+
 import { useWritingContext } from "@/context/WritingContext";
-import { ScoringResponse, Highlight } from "@/types/writing";
+import { ScoringResponse } from "@/types/writing";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
+import FeedbackCard from "../FeedBackCard";
 
 // Mock data for writing hints
 const writingHints = {
@@ -130,95 +135,28 @@ export function WritingEditor({
         throw new Error("Failed to submit essay");
       }
 
-      const data = await response.json();
-
-      // Ensure we have an array of highlights
-      const processedData = {
-        ...data,
-        highlights: Array.isArray(data.highlights) ? data.highlights : [],
-      };
+      const data: ScoringResponse = await response.json();
 
       // Log the feedback data to help debug
-      console.log("Feedback data:", processedData);
+      console.log("Feedback data:", data);
 
-      setFeedback(processedData);
+      setFeedback(data);
     } catch (error) {
       console.error("Error submitting essay:", error);
-      // Handle error appropriately (e.g., show a notification)
+      // Optionally, display an error message to the user
+      alert("There was an error submitting your essay. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const renderHighlightedText = () => {
-    if (!feedback) return essay;
-
-    const paragraphs = essay.split("\n\n");
-
-    const processedParagraphs = paragraphs.map((paragraph, pIndex) => {
-      let result = paragraph;
-      let offset = 0;
-
-      const paragraphStart = essay.indexOf(paragraph);
-
-      const relevantHighlights = feedback.highlights
-        .filter((h) => {
-          const highlightStart = h.index;
-          const highlightEnd = h.index + h.length;
-          return (
-            highlightStart >= paragraphStart &&
-            highlightEnd <= paragraphStart + paragraph.length
-          );
-        })
-        .sort((a, b) => a.index - b.index);
-
-      relevantHighlights.forEach((highlight) => {
-        const localIndex = highlight.index - paragraphStart;
-        const before = result.slice(0, localIndex + offset);
-        const highlighted = result.slice(
-          localIndex + offset,
-          localIndex + highlight.length + offset
-        );
-        const after = result.slice(localIndex + highlight.length + offset);
-
-        const severityColors = {
-          critical: "bg-red-200 border-red-400",
-          major: "bg-yellow-200 border-yellow-400",
-          minor: "bg-blue-200 border-blue-400",
-        };
-
-        const highlightedText = `
-          <span 
-            class="relative inline-group"
-            data-tooltip-id="correction-tooltip"
-            data-tooltip-content="${highlight.suggestion.replace(
-              /"/g,
-              "&quot;"
-            )}"
-          >
-            <span class="${
-              severityColors[highlight.severity]
-            } cursor-help rounded px-1 border-b-2">
-              ${highlighted}
-            </span>
-          </span>
-        `;
-
-        result = before + highlightedText + after;
-        offset += highlightedText.length - highlighted.length;
-      });
-
-      return `<p class="mb-6">${result}</p>`;
-    });
-
-    return processedParagraphs.join("\n");
   };
 
   const renderCleanVersion = () => {
     if (!feedback?.correctedText) return essay;
     return feedback.correctedText
       .split("\n\n")
-      .map((paragraph) => `<p class="mb-4">${paragraph}</p>`)
+      .map(
+        (paragraph, index) => `<p class="mb-4" key=${index}>${paragraph}</p>`
+      )
       .join("");
   };
 
@@ -232,6 +170,13 @@ export function WritingEditor({
       return "bg-red-100 text-red-800";
     }
   };
+
+  const sanitizedHtmlCorrections = useMemo(() => {
+    if (!feedback?.htmlCorrections) return "";
+    // **Unescape the escaped quotes**
+    const unescapedHtml = feedback.htmlCorrections.replace(/\\"/g, '"');
+    return DOMPurify.sanitize(unescapedHtml);
+  }, [feedback]);
 
   if (!topic) {
     return <div>Loading...</div>;
@@ -350,7 +295,7 @@ export function WritingEditor({
       </div>
 
       {/* Writing Section with Side Hints */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 ">
         {/* Main Editor Section */}
         <div className="lg:col-span-3 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
           {feedback ? (
@@ -370,44 +315,8 @@ export function WritingEditor({
                 </button>
               </div>
 
-              {/* Band Scores Section */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {Object.entries(feedback.bandScores).map(([category, score]) => (
-                  <div
-                    key={category}
-                    className="p-4 bg-gray-50 rounded-lg flex flex-col items-start"
-                  >
-                    <h5 className="font-medium text-sm mb-2 capitalize">
-                      {category === "grammaticalRange"
-                        ? "Grammatical Range"
-                        : category === "lexicalResource"
-                        ? "Lexical Resource"
-                        : category === "coherenceAndCohesion"
-                        ? "Coherence and Cohesion"
-                        : category === "taskAchievement"
-                        ? "Task Achievement"
-                        : category.charAt(0).toUpperCase() +
-                          category.slice(1)}
-                    </h5>
-                    <span
-                      className={`px-3 py-1 rounded-full text-sm font-semibold mb-2 ${getScoreColor(
-                        score
-                      )}`}
-                    >
-                      {score}
-                    </span>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div
-                        className={`rounded-full h-2 ${getScoreColor(score)}`}
-                        style={{ width: `${(score / 9) * 100}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
               {/* Corrected Text or Original Text */}
-              <div className="w-full min-h-[calc(100vh-32rem)] p-4 border border-gray-200 rounded-lg overflow-y-auto prose prose-sm max-w-none">
+              <div className="w-full min-h-[calc(100vh-32rem)] p-4 border border-gray-200 rounded-lg overflow-visible prose prose-sm max-w-none">
                 {showCleanVersion ? (
                   <div
                     dangerouslySetInnerHTML={{ __html: renderCleanVersion() }}
@@ -436,7 +345,7 @@ export function WritingEditor({
                     </div>
                     <div
                       dangerouslySetInnerHTML={{
-                        __html: feedback.htmlCorrections,
+                        __html: sanitizedHtmlCorrections,
                       }}
                     />
                   </>
@@ -447,52 +356,75 @@ export function WritingEditor({
               <div className="mt-6 space-y-4">
                 <h4 className="font-medium">Feedback</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <h5 className="font-medium text-sm mb-2">Grammar</h5>
-                    <p className="text-sm text-gray-600">
-                      {feedback.feedback.grammar}
-                    </p>
-                  </div>
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <h5 className="font-medium text-sm mb-2">Vocabulary</h5>
-                    <p className="text-sm text-gray-600">
-                      {feedback.feedback.vocabulary}
-                    </p>
-                  </div>
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <h5 className="font-medium text-sm mb-2">Coherence</h5>
-                    <p className="text-sm text-gray-600">
-                      {feedback.feedback.coherence}
-                    </p>
-                  </div>
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <h5 className="font-medium text-sm mb-2">Task Response</h5>
-                    <p className="text-sm text-gray-600">
-                      {feedback.feedback.taskResponse}
-                    </p>
-                  </div>
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <h5 className="font-medium text-sm mb-2">Overall</h5>
-                    <p className="text-sm text-gray-600">
-                      {feedback.feedback.overall}
-                    </p>
-                  </div>
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <h5 className="font-medium text-sm mb-2">Suggestions</h5>
-                    <ul className="space-y-2">
-                      {feedback.feedback.improvements.map(
-                        (improvement, index) => (
-                          <li
-                            key={index}
-                            className="flex items-start gap-2 text-sm text-gray-600"
-                          >
-                            <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0"></span>
-                            <span>{improvement}</span>
-                          </li>
-                        )
-                      )}
-                    </ul>
-                  </div>
+                  {/* Grammatical Range Feedback */}
+                  {feedback.feedback.grammaticalRange && (
+                    <FeedbackCard
+                      title="Grammatical Range"
+                      score={feedback.feedback.grammaticalRange.score}
+                      comment={feedback.feedback.grammaticalRange.comment}
+                      getScoreColor={getScoreColor}
+                    />
+                  )}
+
+                  {/* Lexical Resource Feedback */}
+                  {feedback.feedback.lexicalResource && (
+                    <FeedbackCard
+                      title="Lexical Resource"
+                      score={feedback.feedback.lexicalResource.score}
+                      comment={feedback.feedback.lexicalResource.comment}
+                      getScoreColor={getScoreColor}
+                    />
+                  )}
+
+                  {/* Coherence and Cohesion Feedback */}
+                  {feedback.feedback.coherenceAndCohesion && (
+                    <FeedbackCard
+                      title="Coherence and Cohesion"
+                      score={feedback.feedback.coherenceAndCohesion.score}
+                      comment={feedback.feedback.coherenceAndCohesion.comment}
+                      getScoreColor={getScoreColor}
+                    />
+                  )}
+
+                  {/* Task Response Feedback */}
+                  {feedback.feedback.taskResponse && (
+                    <FeedbackCard
+                      title="Task Response"
+                      score={feedback.feedback.taskResponse.score}
+                      comment={feedback.feedback.taskResponse.comment}
+                      getScoreColor={getScoreColor}
+                    />
+                  )}
+
+                  {/* Overall Feedback */}
+                  {feedback.feedback.overall && (
+                    <FeedbackCard
+                      title="Overall"
+                      score={feedback.feedback.overall.score}
+                      comment={feedback.feedback.overall.comment}
+                      getScoreColor={getScoreColor}
+                    />
+                  )}
+
+                  {/* Suggestions */}
+                  {feedback.feedback.improvements.length > 0 && (
+                    <div className="p-4 bg-gray-50 rounded-lg">
+                      <h5 className="font-medium text-sm mb-2">Suggestions</h5>
+                      <ul className="space-y-2">
+                        {feedback.feedback.improvements.map(
+                          (improvement, index) => (
+                            <li
+                              key={index}
+                              className="flex items-start gap-2 text-sm text-gray-600"
+                            >
+                              <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                              <span>{improvement}</span>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

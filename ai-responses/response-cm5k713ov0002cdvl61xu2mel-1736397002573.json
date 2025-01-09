@@ -1,0 +1,26 @@
+```json
+{
+  "score": 3.5,
+  "correctedText": "Crime rates are on the rise in many countries, a fact that cannot be denied. Even in my own country, this trend is evident.\n\nThere are several factors contributing to this increase in criminal activity. One significant reason is the lack of corporal punishment for minor offenses committed by children. In the past, children who misbehaved were often subjected to physical discipline, which acted as a deterrent and helped them to develop a sense of right and wrong. However, in today's society, corporal punishment is widely frowned upon, and children are often allowed to escape the consequences of their actions. This lack of accountability can lead them to believe that they can engage in criminal behavior without facing repercussions.\n\nAnother factor contributing to the rise in crime is the influence of television. Children who spend excessive time watching violent or inappropriate content can become desensitized to violence and may develop a distorted view of the world. They may come to believe that violence is an acceptable way to resolve conflicts or that criminal behavior is glamorous or exciting.\n\nTo address the issue of rising crime rates, it is essential that governments, teachers, and parents work together to provide children with the guidance and support they need to make responsible choices. Corporal punishment may not be an appropriate solution, but there are other effective ways to discipline children and teach them the importance of respecting the law. It is also crucial to limit children's exposure to harmful television content and provide them with positive role models and opportunities for constructive activities.",
+  "feedback": {
+    "grammar": "The essay contains numerous errors in grammar and sentence structure. For example, the sentence \"Small children mess up and go scot free.\" is grammatically incorrect. It should be \"Small children get away with misbehaving.\"",
+    "vocabulary": "The essay lacks sophisticated vocabulary. For example, the word \"flog\" is informal and not appropriate for academic writing. A more formal word would be \"discipline\".",
+    "coherence": "The essay lacks coherence and organization. The paragraphs do not flow smoothly, and the ideas are not well-developed.",
+    "taskResponse": "The essay does not fully address the task. It focuses primarily on the reasons for the increase in crime, but it does not provide a clear solution to the problem.",
+    "overall": "Overall, the essay is poorly written and does not meet the requirements of the IELTS task. It contains numerous errors in grammar, vocabulary, and sentence structure. The ideas are not well-developed and the essay lacks coherence and organization.",
+    "improvements": [
+      "Use more formal language and sophisticated vocabulary.",
+      "Organize the essay more logically, with a clear introduction, body paragraphs, and conclusion.",
+      "Develop the ideas more fully and provide evidence to support your claims.",
+      "Proofread the essay carefully for errors in grammar, vocabulary, and spelling."
+    ],
+    "bandScores": {
+      "taskAchievement": 3,
+      "coherenceAndCohesion": 2,
+      "lexicalResource": 2,
+      "grammaticalRange": 2
+    }
+  },
+  "htmlCorrections": "<p>Yes, it is true that crime is going up every day in many countries. I can not <span class=\"error-text error-critical correction-group\" data-tooltip=\"In academic writing, contractions like \"can not\" are not appropriate.\">even</span> deny it. Even in my country crime is going up</p>\n\n<p>The reason why crime is going up is because they are not <span class=\"error-text error-critical correction-group\" data-tooltip=\"The subject of the sentence is plural, so the verb should be \"are\".\">flogging</span> small small children again. Small children mess up and go scot free. No flogging, imagine. In our days, they <span class=\"error-text error-critical correction-group\" data-tooltip=\"The verb tense should be the past tense, since this is a description of past events.\">flog</span> you when you mess up that is why we grow up good.</p>\n\n<p>another reason why crime is going up is because of tv. Small children watch tv and learn bad thing from tv.</p>\n\n<p>Government, teachers and parent need to start <span class=\"error-text error-critical correction-group\" data-tooltip=\"The subject of the sentence is plural, so the verb should be \"flogging\".\">flogging</span> small children so that the can behave. As they do this crime will reduce.</p>"
+}
+```

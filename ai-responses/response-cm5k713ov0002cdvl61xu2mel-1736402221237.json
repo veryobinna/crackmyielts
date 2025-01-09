@@ -1,0 +1,20 @@
+```json
+{
+  "score": 3.5,
+  "correctedText": "It is true that crime is on the rise in many countries. I cannot deny it. Even in my country, crime rates are increasing.\n\nOne reason for this increase is the lack of discipline among children. Small children who misbehave are not punished, which leads them to believe that their actions are acceptable. In the past, children were flogged when they misbehaved, which helped them to learn discipline and respect.\n\nAnother reason for the rise in crime is the influence of television. Young children watch television and learn negative behaviors from the characters they see. This can lead them to adopt these behaviors in their own lives.\n\nTo reduce crime, it is necessary for governments, teachers, and parents to start disciplining children more effectively. This can be done through a variety of methods, such as flogging, grounding, and withholding privileges. As children learn to behave appropriately, crime rates will decrease.",
+  "feedback": {
+    "grammaticalRange": { "score": 1.5, "comment": "The essay contains several grammatical errors, including incorrect verb tenses and subject-verb agreement." },
+    "lexicalResource": { "score": 1.5, "comment": "The essay uses a limited range of vocabulary and often repeats the same words and phrases." },
+    "coherenceAndCohesion": { "score": 2, "comment": "The essay lacks a clear structure and the paragraphs do not flow smoothly together." },
+    "taskResponse": { "score": 2, "comment": "The essay addresses the task but only provides a superficial analysis of the reasons for the rise in crime and the solutions to the problem." },
+    "overall": { "score": 3.5, "comment": "The essay is poorly written and does not meet the requirements of the task." },
+    "improvements": [
+      "Use correct grammar and verb tenses.",
+      "Expand vocabulary and use a wider range of words and phrases.",
+      "Organize the essay into clear paragraphs and use transitions to connect the ideas.",
+      "Provide a more in-depth analysis of the reasons for the rise in crime and the solutions to the problem."
+    ]
+  },
+  "htmlCorrections": "<p>It <span class=\"error-text error-critical correction-group\" data-tooltip=\"Subject-verb agreement error: 'It is' should be 'It's' since the subject is singular\">is</span> true that crime is on the rise in many countries. I cannot deny it. Even in my country, crime rates are increasing.</p>\n\n<p>One reason for this increase is the lack of discipline among children. Small children who misbehave are not punished, which leads them to believe that their actions <span class=\"error-text error-critical correction-group\" data-tooltip=\"Subject-verb agreement error: 'are' should be 'is' since the subject is singular\">are</span> acceptable. In the past, children were flogged when they misbehaved, which helped them to learn discipline and respect.</p>\n\n<p>Another reason for the rise in crime is the influence of television. Young children watch television and learn negative behaviors from the characters they see. This <span class=\"error-text error-major correction-group\" data-tooltip=\"Redundant word: 'can' is not needed\">can</span> lead them to adopt these behaviors in their own lives.</p>\n\n<p>To reduce crime, it is necessary for governments, teachers, and parents to start disciplining children more effectively. This <span class=\"error-text error-major correction-group\" data-tooltip=\"Redundant word: 'can' is not needed\">can</span> be done through a variety of methods, such as flogging, grounding, and withholding privileges. As children learn to behave appropriately, crime rates will decrease.</p>"
+}
+```

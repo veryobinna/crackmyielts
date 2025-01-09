@@ -1,0 +1,30 @@
+{
+  "score": 2.5,
+  "correctedText": "Crime rates are increasing in many countries. While the reasons are multifaceted, two significant contributing factors are inadequate discipline and the harmful effects of television on young minds.
+
+Firstly, the lack of appropriate discipline for misbehaving children allows them to escape accountability for their actions. This fosters a sense of entitlement and disregard for rules and consequences. In contrast, when children are held responsible for their behavior, they develop a strong moral compass and an understanding of the impact of their actions.
+
+Secondly, exposure to violent or inappropriate content on television can desensitize children to violence and crime. By witnessing such behavior on screen, they may come to perceive it as normal and acceptable. This can have a detrimental effect on their developing minds, leading them to believe that violence is a viable means of resolving conflicts.
+
+To address these issues, governments, teachers, and parents should collaborate to implement stricter disciplinary measures for young offenders. This could include corporal punishment (flogging) for serious offenses, as well as counseling and support to help them understand the consequences of their actions. Additionally, parents and educators need to monitor the content their children are exposed to on television and encourage them to engage in constructive and educational activities.",
+  "feedback": {
+    "grammar": "The essay contains numerous grammatical errors, such as incorrect verb tenses, subject-verb agreement issues, and missing articles.",
+    "vocabulary": "The vocabulary is limited and repetitive, with frequent use of informal and slang terms.",
+    "coherence": "The essay lacks a clear and logical structure, with ideas presented in a disjointed manner.",
+    "taskResponse": "The essay responds to the task prompt, but the arguments are superficial and lack depth.",
+    "overall": "Overall, the essay demonstrates a basic understanding of the topic but falls short in terms of language proficiency and organization.",
+    "improvements": [
+      "Use more precise and varied vocabulary.",
+      "Pay attention to grammar and sentence structure.",
+      "Organize ideas logically and use clear transitions.",
+      "Support arguments with evidence and examples."
+    ],
+    "bandScores": {
+      "taskAchievement": 2.5,
+      "coherenceAndCohesion": 2.0,
+      "lexicalResource": 2.0,
+      "grammaticalRange": 2.0
+    }
+  },
+  "htmlCorrections": "<p>Yes, it is true that crime is going up every day in many countries. I <span class=\"error-text error-critical correction-group\" data-tooltip=\"Can not should be cannot\">can not</span> even deny it. Even <span class=\"error-text error-minor correction-group\" data-tooltip=\"Redundant word usage\">in</span> my <span class=\"error-text error-minor correction-group\" data-tooltip=\"Redundant word usage\">country</span> crime is going up</p>\n\n<p>The <span class=\"error-text error-minor correction-group\" data-tooltip=\"Reason should be reasons\">reason</span> why crime is going up <span class=\"error-text error-critical correction-group\" data-tooltip=\"Use is because instead of because\">is because</span> they are not flogging small small children again. Small children mess up and go scot free. No flogging, imagine. In our days, they flog you when you mess up that is why we grow up good.</p>\n\n<p>Another <span class=\"error-text error-minor correction-group\" data-tooltip=\"Reason should be reasons\">reason</span> why crime is going up is because of <span class=\"error-text error-minor correction-group\" data-tooltip=\"TV should be television\">tv</span>. Small children watch tv and learn <span class=\"error-text error-critical correction-group\" data-tooltip=\"Use bad things instead of bad thing\">bad thing</span> from tv.</p>\n\n<p>Government, teachers and parent <span class=\"error-text error-critical correction-group\" data-tooltip=\"Use need to instead of need\">need</span> to start flogging small children so that <span class=\"error-text error-critical correction-group\" data-tooltip=\"Use they can instead of the can\">the can</span> behave. As they do this crime will reduce.</p>"
+}

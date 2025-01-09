@@ -1,0 +1,35 @@
+```json
+{
+  "score": 3.5,
+  "correctedText": "Yes, it is true that crime is going up every day in many countries. I cannot even deny it. Even in my country, crime is going up.\n\nThe reason why crime is going up is because children are not being disciplined as they used to be. Children get away with misbehaving because they are not punished. In our days, we were punished when we misbehaved, which is why we grew up to be good citizens.\n\nAnother reason why crime is going up is because of television. Children watch television and learn bad things from it.\n\nThe government, teachers, and parents need to start punishing children so that they can behave well. As they do this, crime will reduce.",
+  "feedback": {
+    "grammaticalRange": {
+      "score": 3,
+      "comment": "The essay contains several grammatical errors, including incorrect verb tenses and subject-verb agreement. The writer should review basic grammar rules and practice writing more grammatically correct sentences."
+    },
+    "lexicalResource": {
+      "score": 2,
+      "comment": "The essay lacks variety in vocabulary and uses informal language. The writer should expand their vocabulary and use more formal language appropriate for academic writing."
+    },
+    "coherenceAndCohesion": {
+      "score": 2.5,
+      "comment": "The essay lacks a clear structure and transitions between paragraphs are not smooth. The writer should organize their ideas more logically and use transition words to connect their thoughts."
+    },
+    "taskResponse": {
+      "score": 3.5,
+      "comment": "The essay addresses the prompt and provides some reasons for the increase in crime. However, the reasons provided are not well-developed and lack evidence to support them."
+    },
+    "overall": {
+      "score": 3.5,
+      "comment": "Overall, the essay is poorly written and does not meet the expectations of an IELTS General Training Writing Task 2 essay."
+    },
+    "improvements": [
+      "Review basic grammar rules and practice writing more grammatically correct sentences.",
+      "Expand vocabulary and use more formal language appropriate for academic writing.",
+      "Organize ideas more logically and use transition words to connect thoughts.",
+      "Provide more evidence and support for the reasons given for the increase in crime."
+    ]
+  },
+  "htmlCorrections": "<p>Yes, it is true that crime is going up every day in many countries. I cannot even deny it. Even in my country crime is going up<p>\n\n<p>The reason why crime is going up is because they are not flogging <span class=\"error-text error-critical correction-group\" data-tooltip=\"Incorrect subject-verb agreement\">small small</span> <span class=\"correction-text correction-group\" data-tooltip=\"Correct subject-verb agreement\">small</span> children again. <span class=\"error-text error-critical correction-group\" data-tooltip=\"Incorrect verb tense\">Small</span> <span class=\"correction-text correction-group\" data-tooltip=\"Correct verb tense\">Small</span> children mess up and go scot free. No flogging, imagine. In our days, they flog you when you mess up that is why we grow up good.<p>\n\n<p>another reason why crime is going up is because of tv. Small children watch tv and learn bad thing from tv.<p>\n\n<p>Government, teachers and parent need to start flogging small children so that the can behave. As they do this crime will reduce."
+}
+```

@@ -1,0 +1,34 @@
+```json
+{
+  "score": 5.0,
+  "correctedText": "Crime among teenagers is getting worse. I think one reason is that teenagers these days are more violent. They see violence in movies and TV shows all the time, so they think it's normal to be aggressive. Also, social media makes them feel like they can do whatever they want without consequences.\n\nAnother reason might be that schools are not doing enough to teach kids about responsibility and respect for others. If kids learn how to be kind and respectful to people, they will be less likely to commit crimes.\n\nWe should also try to get more parents involved in their kids' lives. When parents take an interest in what their kids are doing, it can help prevent them from getting into trouble.\n\nIn conclusion, working from home is probably not as bad as people think it is. \nTeenagers committing a crime might have something to do with the media and schools not teaching them well enough about responsibility.",
+  "feedback": {
+    "grammaticalRange": {
+      "score": 5.0,
+      "comment": "The essay demonstrates a good range of grammatical structures, including compound sentences, complex sentences, and passive voice."
+    },
+    "lexicalResource": {
+      "score": 5.0,
+      "comment": "The essay uses a variety of vocabulary, including some sophisticated words and phrases. However, there are a few instances where the vocabulary could be improved."
+    },
+    "coherenceAndCohesion": {
+      "score": 4.0,
+      "comment": "The essay is well-organized and easy to follow, but there are a few places where the transitions could be improved."
+    },
+    "taskResponse": {
+      "score": 5.0,
+      "comment": "The essay addresses all parts of the task and provides a clear and well-supported argument."
+    },
+    "overall": {
+      "score": 5.0,
+      "comment": "Overall, the essay is well-written and demonstrates a good understanding of the task. However, there are a few areas where the essay could be improved."
+    },
+    "improvements": [
+      "The essay could be improved by using more sophisticated vocabulary.",
+      "The essay could be improved by improving the transitions between paragraphs.",
+      "The essay could be improved by adding more evidence to support the argument."
+    ]
+  },
+  "htmlCorrections": "<p>Crime among teenagers is getting worse. I think one reason is that teenagers these days are more<span class=\"error-text error-major correction-group\" data-tooltip=\"Incorrect use of comparative form, should use 'violent' instead of 'violenter'\">violenter</span><span class=\"correction-text correction-group\" data-tooltip=\"Correct comparative form\">violent</span>. They see violence in movies and TV shows all the time, so they think it's normal to be aggressive. Also, social media makes them feel like they can do whatever they want without consequences.</p>\n<p>Another reason might be that schools are not doing enough to teach kids about responsibility and respect for others. If kids learn how to be kind and respectful to people, they will be less likely to commit crimes.</p>\n<p>We should also try to get more parents involved in their kids' lives. When parents take an interest in what their kids are doing, it can help prevent them from getting into trouble.</p>\n<p>In conclusion, working from home is probably not as bad as people think it is. Teenagers committing a crime might have something to do with the media and schools not teaching them well enough about responsibility.</p>"
+}
+```

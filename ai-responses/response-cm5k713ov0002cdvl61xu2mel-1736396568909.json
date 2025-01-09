@@ -1,0 +1,33 @@
+```json
+{
+  "score": 4,
+  "correctedText": "Yes, it is true that crime is on the rise in many countries. Even in my country, crime is going up.
+
+The reason why crime is increasing is because corporal punishment is no longer administered in schools. When children misbehave and go unpunished, they are more likely to engage in criminal behavior. In our days, children were flogged when they misbehaved, which is why we grew up to be well-behaved citizens.
+
+Another reason for the increase in crime is the negative influence of television. Young children watch television and learn bad things from it.
+
+The government, teachers, and parents need to start punishing children who misbehave in order to reduce crime rates.",
+  "feedback": {
+    "grammar": "The essay contains several grammatical errors, such as incorrect verb tenses and subject-verb agreement.",
+    "vocabulary": "The essay lacks a variety of vocabulary and uses informal language.",
+    "coherence": "The essay lacks a clear structure and the ideas are not well-connected.",
+    "taskResponse": "The essay addresses the topic but does not provide a comprehensive analysis of the issue.",
+    "overall": "Overall, the essay lacks the necessary language skills, organization, and content to achieve a higher score.",
+    "improvements": [
+      "Improve grammar and sentence structure.",
+      "Use a wider range of vocabulary.",
+      "Organize the essay into a clear structure.",
+      "Provide more evidence and examples to support the arguments.",
+      "Proofread carefully to eliminate errors."
+    ],
+    "bandScores": {
+      "taskAchievement": 3,
+      "coherenceAndCohesion": 2.5,
+      "lexicalResource": 2.5,
+      "grammaticalRange": 2
+    }
+  },
+  "htmlCorrections": "<p><span class=\"error-text error-critical correction-group\" data-tooltip=\"Incorrect verb tense: 'going up' should be 'on the rise'\">Yes, it is true that crime is going up every day</span> <span class=\"correction-text correction-group\" data-tooltip=\"Correct verb tense: 'on the rise'\">Yes, it is true that crime is on the rise</span> in many countries. I can not even deny it. Even in my country crime is going up</p>\n\n<p>The reason <span class=\"error-text error-major correction-group\" data-tooltip=\"Incorrect grammar: 'they are not flogging' should be 'corporal punishment is no longer administered'\">why crime is going up is because they are not flogging small small children again</span>. Small children mess up and go scot free. No flogging, imagine. In our days, they flog you when you mess up that is why we grow up good.</p>\n\n<p>another reason why crime is going up is because of tv. Small children watch tv and learn bad thing from tv.</p>\n\n<p>Government, teachers and parent need to start <span class=\"error-text error-critical correction-group\" data-tooltip=\"Incorrect verb tense: 'need to start' should be 'need to start'\">flogging small children so that the can behave</span>. As they do this crime will reduce.</p>"
+}
+```

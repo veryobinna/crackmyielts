@@ -1,0 +1,35 @@
+```json
+{
+  "score": 4.5,
+  "correctedText": "It is true that crime is on the rise in many countries. I cannot dispute it. Even in my country, crime rates have been increasing.\\\n\\\nOne reason for this increase is the lack of discipline in children. Young children who misbehave are often not punished, which leads them to believe that their actions are acceptable. In the past, children were often disciplined when they misbehaved, which helped them to learn discipline and respect.\\\n\\\nAnother reason for the rise in crime is the influence of television. Young children watch television and learn negative behaviors from the characters they see. This can lead them to adopt these behaviors in their own lives.\\\n\\\nTo reduce crime, it is essential for governments, teachers, and parents to start disciplining children more effectively. This can be done through a variety of methods, such as grounding, withholding privileges, or providing counseling. As children learn to behave appropriately, crime rates will decrease.",
+  "feedback": {
+    "grammaticalRange": {
+      "score": 3.5,
+      "comment": "There are several grammatical errors throughout the essay, including incorrect verb tenses, subject-verb agreement, and punctuation. The essay also lacks variety in sentence structure."
+    },
+    "lexicalResource": {
+      "score": 3.5,
+      "comment": "The essay uses a limited range of vocabulary and some of the words are not used correctly. The essay could benefit from using more sophisticated and precise vocabulary."
+    },
+    "coherenceAndCohesion": {
+      "score": 4.0,
+      "comment": "The essay is generally coherent and cohesive, but there are some places where the flow of ideas could be improved. The essay could benefit from more explicit transitions between paragraphs and within paragraphs."
+    },
+    "taskResponse": {
+      "score": 4.0,
+      "comment": "The essay addresses the prompt and provides some relevant ideas. However, the essay does not provide a comprehensive analysis of the causes and solutions to crime."
+    },
+    "overall": {
+      "score": 4.5,
+      "comment": "Overall, the essay is fair. The essay has some strengths, but it also has several areas that need improvement."
+    },
+    "improvements": [
+      "Use more varied and precise vocabulary.",
+      "Improve grammar and syntax.",
+      "Provide more detailed analysis of the causes and solutions to crime.",
+      "Use more explicit transitions to improve coherence and cohesion."
+    ]
+  },
+  "htmlCorrections": "<p>It is true that crime is on the rise in many countries. I cannot dispute <span class=\"error-text error-minor correction-group\" data-tooltip=\"Dispute is not a synonym for deny. You should use the more common word deny.\">deny</span> it. Even in my country, crime rates have been increasing.</p>\n\n<p>One reason for this increase is the lack of discipline <span class=\"error-text error-minor correction-group\" data-tooltip=\"In is not the correct preposition here. You should use of.\">of</span> children. Young children who misbehave are often not punished, which leads them to believe that their actions are acceptable. In the past, children were often disciplined when they misbehaved, which helped them to learn discipline and respect.</p>\n\n<p>Another reason for the rise in crime is the influence of television. Young children watch television and learn negative behaviors from the characters they see. This can lead them to adopt these behaviors in their own lives.</p>\n\n<p>To reduce crime, it is essential for governments, teachers, and parents to start disciplining children more effectively. This can be done through a variety of methods, such as grounding, withholding privileges, or providing <span class=\"error-text error-minor correction-group\" data-tooltip=\"Counseling is not a form of discipline. You should use a more appropriate word, such as support or guidance.\">counseling</span>. As children learn to behave appropriately, crime rates will decrease.</p>"
+}
+```

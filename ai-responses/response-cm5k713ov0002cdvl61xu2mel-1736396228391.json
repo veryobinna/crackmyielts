@@ -1,0 +1,26 @@
+```json
+{
+  "score": 4,
+  "correctedText": "It is true that crime rates are rising in many countries around the world. This is a complex issue with multiple contributing factors.\n\nOne reason for the increase in crime is the lack of effective deterrents for minor offenses. When children misbehave and face no consequences, they may be more likely to engage in more serious crimes later in life. It is important to implement age-appropriate disciplinary measures that teach children the importance of accountability and respect for the law.\n\nAnother factor that contributes to rising crime rates is the influence of media, particularly television. Children who are exposed to violent or inappropriate content on TV may be more likely to adopt similar behaviors. Parents, teachers, and policymakers need to work together to promote media literacy and encourage children to consume age-appropriate content.\n\nIn conclusion, addressing the rising crime rates requires a multifaceted approach that includes implementing effective deterrents for minor offenses, promoting media literacy, and strengthening the role of parents, teachers, and government in guiding children towards responsible behavior.",
+  "feedback": {
+    "grammar": "The essay contains several grammatical errors, including incorrect tenses, subject-verb agreement issues, and misplaced modifiers.",
+    "vocabulary": "The vocabulary used in the essay is limited and informal. The writer should use more sophisticated and academic language.",
+    "coherence": "The essay lacks coherence and organization. The paragraphs do not flow smoothly, and the writer jumps from one topic to another without providing clear transitions.",
+    "taskResponse": "The essay addresses the prompt and provides some relevant points, but it does not fully develop the arguments or provide sufficient evidence to support the claims.",
+    "overall": "Overall, the essay is poorly written and does not meet the requirements of a Band 7+ response. The writer needs to improve their grammar, vocabulary, coherence, and task response skills.",
+    "improvements": [
+      "Use more sophisticated and academic language.",
+      "Organize the essay more logically and provide clear transitions between paragraphs.",
+      "Develop the arguments more fully and provide more evidence to support the claims.",
+      "Proofread the essay carefully to correct grammatical errors."
+    ],
+    "bandScores": {
+      "taskAchievement": 4,
+      "coherenceAndCohesion": 4,
+      "lexicalResource": 4,
+      "grammaticalRange": 4
+    }
+  },
+  "htmlCorrections": "<p>Yes, it is true that crime is going up every day in many countries. I can not even deny it. Even in my country crime is going up</p>\n\n<p>The reason why crime is going up is because they are not flogging <span class=\"error-text error-critical correction-group\" data-tooltip=\"'they' is not a specific group of people. It is unclear who 'they' refers to\">small small</span> <span class=\"correction-text correction-group\" data-tooltip=\"The writer should use a specific noun instead\">children</span> again. <span class=\"error-text error-critical correction-group\" data-tooltip=\"The phrase 'small small' is repetitive and grammatically incorrect\">Small</span> <span class=\"correction-text correction-group\" data-tooltip=\"The sentence should be 'small children.'\">children</span> mess up and go scot free. No flogging, imagine. In our days, they flog you when you mess up that is why we grow up good.</p>\n\n<p>another reason why crime is going up is because of tv. <span class=\"error-text error-critical correction-group\" data-tooltip=\"The word 'small' is unnecessary in this context\">Small</span> <span class=\"correction-text correction-group\" data-tooltip=\"The sentence should read, 'Children watch TV...'\">children</span> watch tv and learn bad thing from tv.</p>\n\n<p>Government, teachers and parent need to start flogging <span class=\"error-text error-critical correction-group\" data-tooltip=\"'they' is not a specific group of people. It is unclear who 'they' refers to\">small small</span> <span class=\"correction-text correction-group\" data-tooltip=\"The writer should use a specific noun instead\">children</span> so that the can behave. As they do this crime will reduce.</p>"
+}
+```

@@ -1,0 +1,25 @@
+```json
+{
+  "score": 5,
+  "correctedText": "Firstly, the lack of appropriate discipline for misbehaving children enables them to evade accountability for their actions. This fosters a sense of entitlement and disregard for rules and consequences. In contrast, when children are held accountable for their behavior, they develop a robust moral compass and an understanding of the impact of their actions.",
+  "feedback": {
+    "grammar": "There are several grammatical errors in the essay. For example, \"allows\" should be \"enables\" and \"escape\" should be \"evade\".",
+    "vocabulary": "The vocabulary used in the essay is generally good but could be improved. For example, \"strong moral compass\" could be replaced with \"robust moral compass.\"",
+    "coherence": "The essay is generally coherent and well-organized. However, the transition between the first and second paragraphs could be improved.",
+    "taskResponse": "The essay addresses the task prompt adequately and provides relevant examples.",
+    "overall": "Overall, the essay is well-written and demonstrates a good understanding of the topic. However, there are some grammatical errors and the vocabulary could be improved.",
+    "improvements": [
+      "The essay could be improved by using more specific and varied vocabulary.",
+      "The essay could be improved by using more complex sentence structures.",
+      "The essay could be improved by providing more evidence to support the claims made."
+    ],
+    "bandScores": {
+      "taskAchievement": 6,
+      "coherenceAndCohesion": 5.5,
+      "lexicalResource": 6,
+      "grammaticalRange": 5
+    }
+  },
+  "htmlCorrections": "<p> Firstly, the lack of appropriate discipline for <span class=\"error-text error-minor correction-group\" data-tooltip=\"Use a more formal word instead of \"misbehaving.\">misbehaving</span> children <span class=\"correction-text correction-group\" data-tooltip=\"Use \"enables\" instead of \"allows\".\">allows</span> them to <span class=\"error-text error-critical correction-group\" data-tooltip=\"Use \"evade\" instead of \"escape\".\">escape</span> accountability for their actions. This fosters a sense of entitlement and disregard for rules and consequences. In contrast, when children are held responsible for their behavior, they develop a <span class=\"error-text error-minor correction-group\" data-tooltip=\"Use a more formal word instead of \"strong.\">strong</span> moral compass and an understanding of the impact of their actions.</p>\n\n<p> Secondly, exposure to violent or inappropriate content on television can desensitize children to violence and crime. By witnessing such behavior on screen, they may come to perceive it as normal and acceptable. This can have a detrimental effect on their developing minds, leading them to believe that violence is a viable means of resolving conflicts.</p>\n\n<p> To address these issues, governments, teachers, and parents should collaborate to implement stricter disciplinary measures for young offenders. This could include corporal punishment (flogging) for serious offenses, as well as counseling and support to help them understand the consequences of their actions. Additionally, parents and educators need to monitor the content their children are exposed to on television and encourage them to engage in constructive and educational activities.</p>"
+}
+```
