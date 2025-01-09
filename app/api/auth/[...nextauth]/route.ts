@@ -17,10 +17,11 @@ const handler = NextAuth({
       return session
     },
     async redirect({ url, baseUrl }) {
-      // Redirect to dashboard after sign in
-      if (url === '/api/auth/signin') {
-        return `${baseUrl}/dashboard`
+      // Always redirect to /app after successful authentication
+      if (url.includes('/api/auth/signin') || url.includes('/api/auth/callback')) {
+        return `${baseUrl}/app`
       }
+      // For all other cases, use the requested URL or fallback to baseUrl
       return url.startsWith(baseUrl) ? url : baseUrl
     },
   },
