@@ -57,10 +57,10 @@ model WritingSubmission {
   examType      String
   taskType      String
   essay         String   @db.Text
-  score         Float
-  correctedText String   @db.Text
-  highlights    Json     // Stores array of highlights
-  feedback      Json     // Stores feedback object
+  score         Float?
+  correctedText String?   @db.Text
+  highlights    Json?     // Stores array of highlights
+  feedback      Json?     // Stores feedback object
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 

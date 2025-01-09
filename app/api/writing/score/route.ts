@@ -7,6 +7,9 @@ import { createWritingSubmission } from "@/lib/db/writing";
 import { authOptions } from "@/lib/auth";
 import { streamText } from "ai";
 import type { ScoringResponse } from "@/types/writing";
+import fs from "fs/promises"; // Import the fs/promises module
+import path from "path"; // Import the path module for handling file paths
+import { extractJsonFromResponse } from "./utils";
 
 /**
  * Updated SCORING_PROMPT with clearer instructions to prevent code fences.
@@ -52,34 +55,20 @@ Ensure you return a valid JSON object with these properties:
   "score": number,
   "correctedText": "string",
   "feedback": {
-    "grammar": "string",
-    "vocabulary": "string",
-    "coherence": "string",
-    "taskResponse": "string",
-    "overall": "string",
-    "improvements": ["string"],
-    "bandScores": {
-      "taskAchievement": number,
-      "coherenceAndCohesion": number,
-      "lexicalResource": number,
-      "grammaticalRange": number
-    }
+    "grammaticalRange": { "score": number, "comment": "string" },
+    "lexicalResource": { "score": number, "comment": "string" },
+    "coherenceAndCohesion": { "score": number, "comment": "string" },
+    "taskResponse": { "score": number, "comment": "string" },
+    "overall": { "score": number, "comment": "string" },
+    "improvements": ["string"]
   },
   "htmlCorrections": "string (HTML with spans)"
 }
 
 Remember:
-- The "correctedText" must still be at least 250 words, have exactly 4 paragraphs, and represent a Band 7+ version.
-- The "htmlCorrections" must show all errors and corrections marked with spans. The spans must be wrapped in appropriate containers.
-- The "htmlCorrections" must be valid HTML.
-- Do not add to the "htmlCorrections" anything other than the corrections. And it must be marked with spans.
-- Do not remove any part of the original text from the "htmlCorrections".
-- The aim of the "htmlCorrections" is to provide a clear and easy-to-read version of the essay with corrections marked.
 - Do NOT wrap JSON output in triple backticks or code fences.
-
-CRITICAL:
-- - Do NOT wrap JSON output in triple backticks or code fences.
-
+- Escape any invalid JSON characters in "correctedText" and "htmlCorrections".
+- Let new lines in "correctedText" and "htmlCorrections" be escape characters.
 `;
 
 const SUGGESTION_PROMPT = `You are an expert IELTS writing tutor. Help the student improve their writing in real-time.
@@ -94,57 +83,6 @@ Provide brief, immediate suggestions for:
 5. Structure improvements
 
 Keep suggestions concise and actionable. Focus on what would help right now.`;
-
-/**
- * Enhanced JSON extraction function with improved regex patterns.
- */
-function extractJsonFromResponse(aiText: string): any {
-  // Log the AI response for debugging purposes
-  console.log("AI Response:", aiText);
-
-  // 1) Direct parse if entire response is valid JSON
-  try {
-    return JSON.parse(aiText);
-  } catch (err) {
-    console.log("Direct JSON parse failed:", err);
-  }
-
-  // 2) Attempt to parse from triple backtick code blocks with json
-  try {
-    const codeBlockRegex = /```json\s*([\s\S]*?)\s*```/m;
-    const match = aiText.match(codeBlockRegex);
-    if (match && match[1]) {
-      const cleanedJson = match[1].trim();
-      return JSON.parse(cleanedJson);
-    }
-  } catch (err) {
-    console.log("Code block parse failed:", err);
-  }
-
-  // 3) Attempt to parse from any curly-brace block
-  try {
-    const curlyRegex = /({[\s\S]*})/m;
-    const match = aiText.match(curlyRegex);
-    if (match && match[1]) {
-      const cleanedJson = match[1].trim();
-      return JSON.parse(cleanedJson);
-    }
-  } catch (err) {
-    console.log("Curly brace parse failed:", err);
-  }
-
-  // 4) Final fallback: strip out all triple backticks and attempt to parse
-  try {
-    const stripped = aiText.replace(/```+/g, "").trim();
-    return JSON.parse(stripped);
-  } catch (err) {
-    console.log("Fallback strip-backticks parse failed:", err);
-  }
-
-  // If nothing worked, throw
-  console.error("No valid JSON found in AI response:", aiText);
-  throw new Error("Failed to parse AI response");
-}
 
 export async function POST(req: Request) {
   try {
@@ -188,6 +126,31 @@ export async function POST(req: Request) {
     const result = await model.generateContent(prompt);
     const text = await result.response.text();
 
+    // Save the raw AI response to a file
+    try {
+      // Define the directory where you want to save the responses
+      const responsesDir = path.join(process.cwd(), "ai-responses");
+
+      // Ensure the directory exists; if not, create it
+      await fs.mkdir(responsesDir, { recursive: true });
+
+      // Generate a unique filename using user ID and timestamp
+      const timestamp = Date.now(); // Current timestamp in milliseconds
+      const filename = `response-${session.user.id}-${timestamp}.json`;
+
+      // Define the full file path
+      const filePath = path.join(responsesDir, filename);
+
+      // Write the AI response text to the file
+      await fs.writeFile(filePath, text, "utf8");
+
+      console.log(`AI response saved to ${filePath}`);
+    } catch (fileError) {
+      console.error("Error saving AI response to file:", fileError);
+      // Optionally, you can choose to return an error or continue
+      // For now, we'll continue processing
+    }
+
     try {
       const data = extractJsonFromResponse(text);
 
@@ -216,6 +179,8 @@ export async function POST(req: Request) {
       //   taskType,
       //   scoringResponse: data,
       // });
+
+      console.log("Response sent:", data);
 
       return NextResponse.json(data);
     } catch (error) {

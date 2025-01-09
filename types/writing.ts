@@ -16,18 +16,11 @@ export interface WritingSubmission {
   essay: string
   score: number
   feedback: WritingFeedback
-  highlights: Highlight[]
   correctedText: string
   createdAt: Date
   updatedAt: Date
 }
 
-export interface BandScores {
-  taskAchievement: number;
-  coherenceAndCohesion: number;
-  lexicalResource: number;
-  grammaticalRange: number;
-}
 
 export interface Highlight {
   index: number;
@@ -38,20 +31,23 @@ export interface Highlight {
   suggestion: string;
 }
 
+export interface FeedbackCategory {
+  score: number;
+  comment: string;
+}
+
 export interface Feedback {
-  grammar: string;
-  vocabulary: string;
-  coherence: string;
-  taskResponse: string;
-  overall: string;
+  grammaticalRange: FeedbackCategory;
+  lexicalResource: FeedbackCategory;
+  coherenceAndCohesion: FeedbackCategory;
+  taskResponse: FeedbackCategory;
+  overall: FeedbackCategory;
   improvements: string[];
-  bandScores: BandScores;
 }
 
 export interface ScoringResponse {
   score: number;
   correctedText: string;
-  highlights: Highlight[];
   feedback: Feedback;
   htmlCorrections: string;
 }

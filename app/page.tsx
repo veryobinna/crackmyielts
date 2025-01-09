@@ -22,7 +22,7 @@ export default function Home() {
               </p>
               <div className="mt-10 flex items-center justify-center gap-4">
                 <Link 
-                  href="/signup"
+                  href="/auth/register"
                   className="px-8 py-4 rounded-full bg-primary text-white font-semibold text-lg shadow-lg hover:bg-primary/90 transform hover:scale-105 transition-all duration-200"
                 >
                   Start Free Trial

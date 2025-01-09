@@ -27,7 +27,6 @@ export async function createWritingSubmission({
       essay,
       score: scoringResponse.score,
       correctedText: scoringResponse.correctedText,
-      highlights: scoringResponse.highlights,
       feedback: scoringResponse.feedback,
       htmlCorrections: scoringResponse.htmlCorrections, // New field added
     },
