@@ -25,8 +25,19 @@ Essay:
 INSTRUCTIONS:
 
 1) Identify ALL mistakes and improvements: grammar, vocabulary, transitions, spelling, repetition, etc.
-2) Provide your standard JSON response with fields (score, correctedText, feedback) just as before.
-3) Additionally, include a new field "htmlCorrections" in the JSON.
+2) Give a score between 0-9 for the score and in each category. 
+    - Do not be too strict in scoring, but spare no details in the feedback. 
+    - Include examples where you think the student could improve.
+    - Round up the overall score so that .75 is rounded to the nearest whole number.
+
+3) Provide your standard JSON response with fields (score, feedback).
+4) Also include a new field "correctedText" in the JSON.
+    - This "correctedText" is the corrected essay text that would score a band 8+ in the {examType} {taskType} and must be of at least 250 words. Very important.
+    - Make sure "correctedText" is rendered as HTML, broken into paragraphs (<p> ... </p>) wrapped in <p> tags.
+    - Use 4 paragraphs (introduction, first body paragraph, second body paragraph, conclusion).
+    - Ensure you paraphrase the question and use appropriate topic sentences for other paragraphs.
+    - Do not apply any formatting to the text (bold, italics, etc.).
+5) Additionally, include a new field "htmlCorrections" in the JSON.
     - This "htmlCorrections" is the original essay rendered as HTML, broken into paragraphs (<p> ... </p>).
     - Every portion that needs correction should be marked with special spans using these classes:
 
@@ -48,6 +59,7 @@ INSTRUCTIONS:
     - Add appropriate spacing between paragraphs
     - Include data-tooltip attributes with clear explanations
     - Do not use markdown or code fences
+    - Do not apply any formatting to the text (bold, italics, etc.)
 
 Ensure you return a valid JSON object with these properties:
 
@@ -104,7 +116,8 @@ export async function POST(req: Request) {
 
     const model = new GoogleGenerativeAI(
       process.env.GEMINI_API_KEY!
-    ).getGenerativeModel({ model: "gemini-pro" });
+    ).getGenerativeModel({ model: "gemini-2.0-flash-exp" });
+    //"gemini-pro"
 
     // For live suggestions, use streaming response
     if (mode === "suggest") {
