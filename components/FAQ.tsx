@@ -5,27 +5,23 @@ import { useState } from 'react'
 const faqs = [
   {
     question: 'How does the AI scoring system work?',
-    answer: 'Our AI scoring system analyzes your writing and speaking responses using advanced natural language processing. It evaluates your work based on official IELTS criteria including task achievement, coherence, vocabulary, and grammar.',
+    answer: 'The current MVP analyzes writing responses and returns an estimated band score, category-level comments, and a corrected version of the essay. It is designed as a practice aid, not an official IELTS score.',
   },
   {
-    question: 'Is CrackMyIELTS suitable for both Academic and General Training?',
-    answer: 'Yes! We offer comprehensive preparation materials and practice tests for both IELTS Academic and General Training modules. You can choose your test type when you sign up.',
+    question: 'What works today?',
+    answer: 'General Training writing practice is the main module available today. You can choose Task 1 or Task 2, pick a prompt, write your response, and get AI-generated feedback.',
   },
   {
-    question: 'How accurate is the AI feedback compared to human examiners?',
-    answer: 'Our AI system has been trained on thousands of IELTS responses and achieves a 95% correlation with human examiner scores. However, we recommend using it as a learning tool alongside other preparation methods.',
+    question: 'Do I need an account to try it?',
+    answer: 'No. There is a public demo route for the writing flow, and signing in with Google is only needed for the authenticated app experience.',
   },
   {
-    question: 'Can I switch between subscription plans?',
-    answer: 'Yes, you can upgrade or downgrade your subscription at any time. The change will take effect at the start of your next billing cycle.',
+    question: 'Which IELTS modules are available?',
+    answer: 'Writing is available now. Reading, Listening, Speaking, and Exam Mode are planned and currently marked as coming soon inside the app.',
   },
   {
-    question: 'Do you offer a score improvement guarantee?',
-    answer: "Premium plan subscribers receive our score improvement guarantee. If you don't improve your score by at least 0.5 bands after completing our recommended study plan, we'll extend your subscription for free.",
-  },
-  {
-    question: 'How long should I prepare for the IELTS exam?',
-    answer: 'The preparation time varies depending on your current English level and target score. On average, students study for 2-3 months using our platform. Our adaptive system will help you create a personalized study schedule.',
+    question: 'Is the feedback official?',
+    answer: 'No. The app provides practice feedback and score estimates to help you improve, but only official IELTS examiners can issue real scores.',
   },
 ]
 

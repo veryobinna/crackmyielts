@@ -25,9 +25,9 @@ export default function Navigation() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <Link href="#features" className="text-text hover:text-primary transition-colors">Features</Link>
-            <Link href="#pricing" className="text-text hover:text-primary transition-colors">Pricing</Link>
             <Link href="#testimonials" className="text-text hover:text-primary transition-colors">Testimonials</Link>
             <Link href="#faq" className="text-text hover:text-primary transition-colors">FAQ</Link>
+            <Link href="/demo" className="text-text hover:text-primary transition-colors">Demo</Link>
             <Link 
               href="/auth/login" 
               className="text-primary hover:text-primary/80 transition-colors"
@@ -75,13 +75,6 @@ export default function Navigation() {
               Features
             </Link>
             <Link 
-              href="#pricing"
-              className="block px-3 py-2 text-text hover:text-primary transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Pricing
-            </Link>
-            <Link 
               href="#testimonials"
               className="block px-3 py-2 text-text hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
@@ -94,6 +87,13 @@ export default function Navigation() {
               onClick={() => setIsMenuOpen(false)}
             >
               FAQ
+            </Link>
+            <Link 
+              href="/demo"
+              className="block px-3 py-2 text-text hover:text-primary transition-colors"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Demo
             </Link>
             <Link 
               href="/auth/login"

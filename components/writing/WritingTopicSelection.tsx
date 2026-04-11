@@ -8,9 +8,14 @@ import { TopicCategory, WritingTopic, getWritingTopics } from '@/services/writin
 interface WritingTopicSelectionProps {
   examType: string
   taskType: string
+  basePath?: string
 }
 
-export function WritingTopicSelection({ examType, taskType }: WritingTopicSelectionProps) {
+export function WritingTopicSelection({
+  examType,
+  taskType,
+  basePath = '/app/practice/writing',
+}: WritingTopicSelectionProps) {
   const [categories, setCategories] = useState<TopicCategory[]>([])
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -59,7 +64,7 @@ export function WritingTopicSelection({ examType, taskType }: WritingTopicSelect
 
   // Handle topic selection
   const handleTopicSelect = (topic: WritingTopic) => {
-    router.push(`/app/practice/writing/${examType}/${taskType}/editor?topicId=${topic.id}`)
+    router.push(`${basePath}/${examType}/${taskType}/editor?topicId=${topic.id}`)
   }
 
   if (loading) {

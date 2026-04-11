@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Navigation from '../components/Navigation'
-import Pricing from '../components/Pricing'
 import Testimonials from '../components/Testimonials'
 import Footer from '../components/Footer'
 import FAQ from '../components/FAQ'
@@ -15,23 +14,23 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
             <div className="text-center">
               <h1 className="text-5xl sm:text-6xl font-bold text-text animate-fade-in">
-                Master the IELTS with Confidence
+                Practice IELTS Writing With AI Feedback
               </h1>
               <p className="mt-6 text-xl sm:text-2xl text-text/80 max-w-3xl mx-auto">
-                Achieve your target score with our AI-powered platform. Just like Duolingo, but specifically designed for IELTS success.
+                CrackMyIELTS is an early-stage IELTS prep app. The current MVP focuses on General Training writing practice, with more modules coming soon.
               </p>
               <div className="mt-10 flex items-center justify-center gap-4">
                 <Link 
-                  href="/auth/register"
+                  href="/demo"
                   className="px-8 py-4 rounded-full bg-primary text-white font-semibold text-lg shadow-lg hover:bg-primary/90 transform hover:scale-105 transition-all duration-200"
                 >
-                  Start Free Trial
+                  Try Demo
                 </Link>
                 <Link
-                  href="#features"
+                  href="/auth/login"
                   className="px-8 py-4 rounded-full bg-white text-primary font-semibold text-lg shadow-lg hover:bg-gray-50 transform hover:scale-105 transition-all duration-200"
                 >
-                  Learn More
+                  Sign In
                 </Link>
               </div>
             </div>
@@ -48,7 +47,7 @@ export default function Home() {
         <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold text-center text-text mb-16">
-              Everything You Need to Succeed
+              Current MVP
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {features.map((feature, index) => (
@@ -67,7 +66,6 @@ export default function Home() {
           </div>
         </section>
 
-        <Pricing />
         <Testimonials />
         <FAQ />
       </main>
@@ -78,23 +76,23 @@ export default function Home() {
 
 const features = [
   {
-    title: "Adaptive Learning",
-    description: "Personalized study plans that adapt to your progress and learning style",
+    title: "Writing Practice",
+    description: "Practice General Training Task 1 letters and Task 2 essays with realistic IELTS-style prompts",
     icon: "🎯"
   },
   {
-    title: "AI-Powered Scoring",
-    description: "Get instant, detailed feedback on your writing and speaking tasks",
+    title: "AI Feedback",
+    description: "Get a band estimate, category feedback, and a corrected version of your essay",
     icon: "🤖"
   },
   {
-    title: "Exam Simulations",
-    description: "Practice with realistic exam conditions and timing",
+    title: "Timed Sessions",
+    description: "Use built-in timers, word counts, and writing hints while you practice",
     icon: "📝"
   },
   {
-    title: "All IELTS Modules",
-    description: "Complete coverage of Writing, Reading, Listening, and Speaking",
+    title: "More Modules Soon",
+    description: "Reading, Listening, Speaking, and Exam Mode are planned but not part of the current MVP",
     icon: "📚"
   }
 ]

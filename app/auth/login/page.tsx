@@ -7,7 +7,7 @@ import { useEffect } from 'react'
 
 export default function Login() {
   const router = useRouter()
-  const { data: session, status } = useSession()
+  const { status } = useSession()
 
   useEffect(() => {
     if (status === 'authenticated') {
@@ -77,6 +77,12 @@ export default function Login() {
         </div>
 
         <div className="mt-4 text-center">
+          <p className="mb-2 text-sm text-text/70">
+            Want to skip sign-in?{' '}
+            <a href="/demo" className="text-primary hover:text-primary/80">
+              Try the demo
+            </a>
+          </p>
           <p className="text-sm text-text/70">
             By continuing, you agree to our{' '}
             <a href="#" className="text-primary hover:text-primary/80">

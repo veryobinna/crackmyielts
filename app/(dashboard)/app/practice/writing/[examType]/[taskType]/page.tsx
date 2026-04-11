@@ -2,16 +2,19 @@
 
 import { WritingEditor } from '@/components/writing/WritingEditor'
 import { WritingTopicSelection } from '@/components/writing/WritingTopicSelection'
+import Link from 'next/link'
 import { useParams, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { getWritingTask, getWritingTopics } from '@/services/writingService'
+import { getWritingTask, getWritingTopics, isSupportedExamType, type WritingTopic } from '@/services/writingService'
+
+type LoadedTopic = Awaited<ReturnType<typeof getWritingTask>> & WritingTopic
 
 export default function WritingTask() {
   const params = useParams()
   const searchParams = useSearchParams()
   const { examType = '', taskType = '' } = params as { examType: string; taskType: string }
   const topicId = searchParams.get('topicId')
-  const [topic, setTopic] = useState<any>(null)
+  const [topic, setTopic] = useState<LoadedTopic | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -39,18 +42,33 @@ export default function WritingTask() {
     loadTopic()
   }, [topicId, examType, taskType])
 
-  // Format the title to be more readable
-  const formattedExamType = examType === 'academic' ? 'Academic' : 'General Training'
   const formattedTaskType = `Task ${taskType.replace('task', '')}`
 
   if (loading) {
     return <div>Loading...</div>
   }
 
+  if (!isSupportedExamType(examType)) {
+    return (
+      <div className="mx-auto max-w-2xl rounded-3xl border border-gray-200 bg-white p-10 text-center shadow-sm">
+        <h1 className="text-3xl font-bold text-text">General Training Only</h1>
+        <p className="mt-4 text-text/70">
+          Academic writing has been removed from the current MVP. Use the General Training flow instead.
+        </p>
+        <Link
+          href="/app/practice/writing"
+          className="mt-8 inline-flex rounded-full bg-primary px-6 py-3 font-medium text-white transition-colors hover:bg-primary/90"
+        >
+          Open General Training
+        </Link>
+      </div>
+    )
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h1 className="text-3xl font-bold text-text mb-8">
-        {`${formattedExamType} Writing ${formattedTaskType}`}
+        {`General Training Writing ${formattedTaskType}`}
       </h1>
       
       {topicId && topic ? (
