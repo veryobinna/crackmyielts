@@ -1,6 +1,6 @@
 // lib/db/writing.ts
 
-import { prisma } from '@/lib/prisma';
+import { Prisma, prisma } from '@/lib/prisma';
 import type { ScoringResponse } from '@/types/writing';
 
 /**
@@ -27,8 +27,7 @@ export async function createWritingSubmission({
       essay,
       score: scoringResponse.score,
       correctedText: scoringResponse.correctedText,
-      feedback: scoringResponse.feedback,
-      htmlCorrections: scoringResponse.htmlCorrections, // New field added
+      feedback: scoringResponse.feedback as unknown as Prisma.InputJsonValue,
     },
   });
 }

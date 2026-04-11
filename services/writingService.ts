@@ -15,39 +15,73 @@ export interface TopicCategory {
   topics: WritingTopic[]
 }
 
-// Mock topics for Task 1
+export const SUPPORTED_EXAM_TYPE = 'general'
+
+export function isSupportedExamType(examType: string) {
+  return examType === SUPPORTED_EXAM_TYPE
+}
+
+// Mock topics for General Training Task 1
 const task1Topics: TopicCategory[] = [
   {
-    id: 'graphs',
-    name: 'Graphs and Charts',
-    description: 'Interpret and describe various types of graphs and charts',
+    id: 'formal-letters',
+    name: 'Formal Letters',
+    description: 'Write to a company, landlord, manager, or public office in a clear formal tone',
     topics: [
       {
-        id: 'line-graph-1',
-        title: 'Global Temperature Changes',
-        category: 'Line Graphs',
-        description: 'The graph shows average global temperatures from 1900 to 2020.',
+        id: 'hotel-complaint',
+        title: 'Hotel Noise Complaint',
+        category: 'Formal',
+        description: 'Write to a hotel manager about a noisy room and request action.',
         difficulty: 'medium',
       },
       {
-        id: 'bar-chart-1',
-        title: 'Library Visits by Age Group',
-        category: 'Bar Charts',
-        description: 'The bar chart shows library visits across different age groups in 2019.',
+        id: 'course-information',
+        title: 'Training Course Enquiry',
+        category: 'Formal',
+        description: 'Write to a training center asking for details about a course you want to join.',
         difficulty: 'easy',
       },
     ],
   },
   {
-    id: 'processes',
-    name: 'Processes and Diagrams',
-    description: 'Explain how something works or how something is done',
+    id: 'semi-formal-letters',
+    name: 'Semi-Formal Letters',
+    description: 'Write to someone you know in a respectful but personal tone',
     topics: [
       {
-        id: 'process-1',
-        title: 'Water Purification Process',
-        category: 'Process Diagrams',
-        description: 'The diagram shows how water is purified for drinking.',
+        id: 'landlord-repair',
+        title: 'Apartment Repair Request',
+        category: 'Semi-formal',
+        description: 'Write to your landlord about a maintenance problem in your apartment.',
+        difficulty: 'medium',
+      },
+      {
+        id: 'workplace-schedule',
+        title: 'Work Schedule Change',
+        category: 'Semi-formal',
+        description: 'Write to your manager requesting a temporary change to your work hours.',
+        difficulty: 'hard',
+      },
+    ],
+  },
+  {
+    id: 'informal-letters',
+    name: 'Informal Letters',
+    description: 'Write to a friend or relative in a natural, friendly tone',
+    topics: [
+      {
+        id: 'friend-visit',
+        title: 'Planning A Visit',
+        category: 'Informal',
+        description: 'Write to a friend about your upcoming visit and ask for suggestions.',
+        difficulty: 'easy',
+      },
+      {
+        id: 'thank-you-letter',
+        title: 'Thank You Letter',
+        category: 'Informal',
+        description: 'Write to a relative thanking them for hosting you during a recent trip.',
         difficulty: 'hard',
       },
     ],
@@ -123,51 +157,31 @@ const task2Topics: TopicCategory[] = [
 
 // Mock data for development
 const mockTasks = {
-  academic: {
-    task1: {
-      title: 'Academic Writing Task 1',
-      instructions: `The graph below shows the number of visitors to two museums in London between June and September 2013.
-        Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
-        Write at least 150 words.`,
-      imageUrl: '/mock/academic-task1-graph.png',
-      timeLimit: 20, // minutes
-      wordLimit: 150,
-    },
-    task2: {
-      title: 'Academic Writing Task 2',
-      instructions: `Some people believe that universities should focus on providing academic skills while others think that they should prepare students for future careers.
-        Discuss both views and give your opinion.
-        Write at least 250 words.`,
-      timeLimit: 40, // minutes
-      wordLimit: 250,
-    },
+  task1: {
+    title: 'General Training Writing Task 1',
+    instructions: `You should spend about 20 minutes on this task.
+      Write a letter in response to the prompt you selected.
+      Depending on the situation, use an appropriate formal, semi-formal, or informal style.
+      Write at least 150 words.`,
+    timeLimit: 20,
+    wordLimit: 150,
   },
-  general: {
-    task1: {
-      title: 'General Training Writing Task 1',
-      instructions: `You recently stayed in a hotel in a large city. The room was very noisy and you could not sleep properly.
-        Write a letter to the hotel manager. In your letter:
-        • Explain what room you stayed in and when
-        • Describe the problem with the noise
-        • Say what action you would like the manager to take
-        Write at least 150 words.`,
-      timeLimit: 20, // minutes
-      wordLimit: 150,
-    },
-    task2: {
-      title: 'General Training Task 2',
-      instructions: `In many countries, the amount of crime committed by teenagers is increasing.
-        What do you think are the reasons for this? What solutions can you suggest?
-        Write at least 250 words.`,
-      timeLimit: 40, // minutes
-      wordLimit: 250,
-    },
+  task2: {
+    title: 'General Training Writing Task 2',
+    instructions: `You should spend about 40 minutes on this task.
+      Write an essay in response to the prompt you selected.
+      Present your ideas clearly, support them with relevant reasons or examples, and write at least 250 words.`,
+    timeLimit: 40,
+    wordLimit: 250,
   },
 }
 
 export async function getWritingTask(examType: string, taskType: string) {
-  // In a real application, this would fetch from an API
-  return mockTasks[examType as keyof typeof mockTasks][taskType as 'task1' | 'task2']
+  if (!isSupportedExamType(examType)) {
+    throw new Error('Unsupported exam type')
+  }
+
+  return mockTasks[taskType as keyof typeof mockTasks]
 }
 
 export async function getWritingTopics(taskType: 'task1' | 'task2'): Promise<TopicCategory[]> {

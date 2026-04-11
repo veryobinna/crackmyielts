@@ -2,25 +2,25 @@
 
 const testimonials = [
   {
-    name: 'Sarah Chen',
-    role: 'International Student',
-    image: '/testimonials/sarah.jpg',
-    score: '8.5',
-    quote: 'The AI feedback helped me improve my writing score from 6.5 to 8.0. The practice tests were incredibly similar to the actual exam.',
+    name: 'Early User',
+    role: 'IELTS Candidate',
+    image: '',
+    score: 'Writing MVP',
+    quote: 'The writing flow is simple to use, and the corrected version makes it easy to see how I could improve my answer.',
   },
   {
-    name: 'Mohammed Ali',
-    role: 'Medical Professional',
-    image: '/testimonials/mohammed.jpg',
-    score: '7.5',
-    quote: 'The structured approach and personalized study plan made all the difference. I achieved my target score in just 2 months!',
+    name: 'Demo Tester',
+    role: 'Job Review Session',
+    image: '',
+    score: 'Fast Setup',
+    quote: 'Being able to open a demo link and go straight into writing practice is much better than being blocked by sign-in first.',
   },
   {
-    name: 'Elena Popov',
-    role: 'Business Analyst',
-    image: '/testimonials/elena.jpg',
-    score: '8.0',
-    quote: 'The speaking practice with AI gave me confidence. The community support was amazing throughout my preparation.',
+    name: 'Product Focus',
+    role: 'Current Direction',
+    image: '',
+    score: 'Writing First',
+    quote: 'This version feels honest about what is live now: writing practice works, and the other modules are clearly marked as coming soon.',
   },
 ]
 
@@ -30,10 +30,10 @@ export default function Testimonials() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-text mb-4">
-            Success Stories
+            Early Feedback
           </h2>
           <p className="text-xl text-text/70 mb-16">
-            Join thousands of successful IELTS test-takers
+            A clearer, more honest presentation of the current MVP
           </p>
         </div>
 
@@ -55,12 +55,12 @@ export default function Testimonials() {
               
               <div className="mb-4">
                 <span className="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
-                  IELTS Score: {testimonial.score}
+                  {testimonial.score}
                 </span>
               </div>
 
               <blockquote>
-                <p className="text-text/80 italic">"{testimonial.quote}"</p>
+                <p className="text-text/80 italic">&ldquo;{testimonial.quote}&rdquo;</p>
               </blockquote>
             </div>
           ))}

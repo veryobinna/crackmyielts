@@ -13,28 +13,28 @@ import {
 const modules = [
   {
     name: 'Writing Practice',
-    description: 'Practice your writing skills with AI-powered feedback',
+    description: 'Available now with AI-powered feedback',
     href: '/app/practice/writing',
     icon: PenTool,
     color: 'bg-blue-500',
   },
   {
     name: 'Reading Practice',
-    description: 'Improve your reading comprehension and speed',
+    description: 'Coming soon',
     href: '/app/practice/reading',
     icon: BookOpenText,
     color: 'bg-green-500',
   },
   {
     name: 'Listening Practice',
-    description: 'Enhance your listening skills with diverse audio content',
+    description: 'Coming soon',
     href: '/app/practice/listening',
     icon: Headphones,
     color: 'bg-purple-500',
   },
   {
     name: 'Speaking Practice',
-    description: 'Practice speaking with AI-powered conversation partner',
+    description: 'Coming soon',
     href: '/app/practice/speaking',
     icon: MessageSquare,
     color: 'bg-orange-500',
@@ -93,7 +93,7 @@ export default function Dashboard() {
                 Exam Mode
               </h3>
               <p className="mt-1 text-text/70">
-                Take a full IELTS practice test under timed conditions
+                Coming soon
               </p>
             </div>
           </div>

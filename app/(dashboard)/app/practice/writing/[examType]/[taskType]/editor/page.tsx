@@ -1,16 +1,19 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useParams, useSearchParams } from 'next/navigation'
 import { WritingEditor } from '@/components/writing/WritingEditor'
-import { getWritingTask, getWritingTopics } from '@/services/writingService'
+import { getWritingTask, getWritingTopics, isSupportedExamType, type WritingTopic } from '@/services/writingService'
+
+type LoadedTopic = Awaited<ReturnType<typeof getWritingTask>> & WritingTopic
 
 export default function WritingEditorPage() {
   const params = useParams()
   const searchParams = useSearchParams()
   const { examType, taskType } = params
   const topicId = searchParams.get('topicId')
-  const [topic, setTopic] = useState<any>(null)
+  const [topic, setTopic] = useState<LoadedTopic | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -48,6 +51,23 @@ export default function WritingEditorPage() {
     )
   }
 
+  if (!isSupportedExamType(examType as string)) {
+    return (
+      <div className="mx-auto max-w-2xl rounded-3xl border border-gray-200 bg-white p-10 text-center shadow-sm">
+        <h1 className="text-3xl font-bold text-text">General Training Only</h1>
+        <p className="mt-4 text-text/70">
+          Academic writing is not part of the current MVP anymore. Use the General Training flow instead.
+        </p>
+        <Link
+          href="/app/practice/writing"
+          className="mt-8 inline-flex rounded-full bg-primary px-6 py-3 font-medium text-white transition-colors hover:bg-primary/90"
+        >
+          Open General Training
+        </Link>
+      </div>
+    )
+  }
+
   if (!topic) {
     return (
       <div className="text-center py-12">
@@ -58,13 +78,12 @@ export default function WritingEditorPage() {
   }
 
   // Format the title to be more readable
-  const formattedExamType = examType === 'academic' ? 'Academic' : 'General Training'
   const formattedTaskType = taskType ? `Task ${(Array.isArray(taskType) ? taskType[0] : taskType).replace('task', '')}` : 'Task'
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h1 className="text-3xl font-bold text-text mb-8">
-        {`${formattedExamType} Writing ${formattedTaskType}`}
+        {`General Training Writing ${formattedTaskType}`}
       </h1>
       <WritingEditor 
         examType={examType as string} 

@@ -1,12 +1,8 @@
-// app/components/WritingEditor.tsx
-
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, useEffect, useMemo, useRef } from "react";
-import DOMPurify from "dompurify"; // Import DOMPurify for sanitizing HTML
+import DOMPurify from "dompurify";
 import Image from "next/image";
-import { useWritingContext } from "@/context/WritingContext";
 import { ScoringResponse } from "@/types/writing";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
@@ -27,7 +23,7 @@ const writingHints = {
   ],
   task2: [
     { type: "structure", text: "Clear introduction with your position" },
-    { type: "vocabulary", text: "Use academic vocabulary and linking words" },
+    { type: "vocabulary", text: "Use precise vocabulary and clear linking words" },
     { type: "grammar", text: "Mix complex and simple sentences" },
   ],
 };
@@ -35,6 +31,8 @@ const writingHints = {
 interface WritingEditorProps {
   examType: string;
   taskType: string;
+  submitPath?: string;
+  demoMode?: boolean;
   topic: {
     title: string;
     difficulty: string;
@@ -47,6 +45,8 @@ interface WritingEditorProps {
 export function WritingEditor({
   examType,
   taskType,
+  submitPath = "/api/writing/score",
+  demoMode = false,
   topic,
 }: WritingEditorProps) {
   const [essay, setEssay] = useState("");
@@ -55,6 +55,7 @@ export function WritingEditor({
   const [feedback, setFeedback] = useState<ScoringResponse | null>(null);
   const [showCleanVersion, setShowCleanVersion] = useState(false);
   const [hideTimeDisplay, setHideTimeDisplay] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const editorRef = useRef<HTMLTextAreaElement>(null);
 
   // Initialize timer based on task type
@@ -96,7 +97,7 @@ export function WritingEditor({
   // Memoized statistics
   const stats = useMemo(() => {
     const words = essay.trim().split(/\s+/).filter(Boolean);
-    const academicPhrases = words.filter(
+    const advancedPhrases = words.filter(
       (word) =>
         word.length > 5 ||
         /\b(however|therefore|moreover|furthermore|consequently)\b/i.test(word)
@@ -105,7 +106,7 @@ export function WritingEditor({
     return {
       wordCount: words.length,
       charCount: essay.length,
-      academicPhrases,
+      advancedPhrases,
     };
   }, [essay]);
 
@@ -117,8 +118,9 @@ export function WritingEditor({
     if (isSubmitting) return;
 
     setIsSubmitting(true);
+    setErrorMessage("");
     try {
-      const response = await fetch("/api/writing/score", {
+      const response = await fetch(submitPath, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -127,11 +129,13 @@ export function WritingEditor({
           essay,
           examType,
           taskType,
+          demoMode,
         }),
       });
 
       if (!response.ok) {
-        throw new Error("Failed to submit essay");
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.error || "Failed to submit essay");
       }
 
       const data: ScoringResponse = await response.json();
@@ -142,8 +146,11 @@ export function WritingEditor({
       setFeedback(data);
     } catch (error) {
       console.error("Error submitting essay:", error);
-      // Optionally, display an error message to the user
-      alert("There was an error submitting your essay. Please try again.");
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "There was an error submitting your essay. Please try again."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -186,6 +193,11 @@ export function WritingEditor({
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Topic Section */}
         <div className="lg:col-span-3 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+          {demoMode && (
+            <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+              Demo mode is enabled. You can try the writing flow without signing in.
+            </div>
+          )}
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-semibold text-text">{topic.title}</h2>
             <div className="flex items-center gap-4">
@@ -215,6 +227,8 @@ export function WritingEditor({
                 <Image
                   src={topic.imageUrl}
                   alt="Task visual"
+                  width={1200}
+                  height={800}
                   className="max-w-full h-auto rounded-lg"
                 />
               </div>
@@ -427,6 +441,11 @@ export function WritingEditor({
             </div>
           ) : (
             <>
+              {errorMessage && (
+                <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  {errorMessage}
+                </div>
+              )}
               <textarea
                 ref={editorRef}
                 value={essay}
@@ -439,7 +458,7 @@ export function WritingEditor({
                 <div className="flex flex-wrap gap-4 text-sm text-text/70">
                   <div>Words: {stats.wordCount}</div>
                   <div>Characters: {stats.charCount}</div>
-                  <div>Academic Phrases Used: {stats.academicPhrases}</div>
+                  <div>Advanced Phrases Used: {stats.advancedPhrases}</div>
                 </div>
 
                 <button

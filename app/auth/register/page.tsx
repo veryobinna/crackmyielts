@@ -8,7 +8,7 @@ import { useEffect } from 'react'
 
 export default function Register() {
   const router = useRouter()
-  const { data: session, status } = useSession()
+  const { status } = useSession()
 
   useEffect(() => {
     if (status === 'authenticated') {
@@ -83,6 +83,12 @@ export default function Register() {
             <Link href="/auth/login" className="text-primary hover:text-primary/80">
               Log in
             </Link>
+          </p>
+          <p className="mt-2 text-sm text-text/70">
+            Want to try the writing flow first?{' '}
+            <a href="/demo" className="text-primary hover:text-primary/80">
+              Open the demo
+            </a>
           </p>
           <p className="mt-2 text-sm text-text/70">
             By signing up, you agree to our{' '}

@@ -3,10 +3,7 @@
 import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { getServerSession } from "next-auth";
-import { createWritingSubmission } from "@/lib/db/writing";
 import { authOptions } from "@/lib/auth";
-import { streamText } from "ai";
-import type { ScoringResponse } from "@/types/writing";
 import fs from "fs/promises"; // Import the fs/promises module
 import path from "path"; // Import the path module for handling file paths
 import { extractJsonFromResponse } from "./utils";
@@ -18,6 +15,7 @@ const SCORING_PROMPT = `You are an expert IELTS examiner. Analyze the following 
 
 Task Type: {taskType}
 Exam Type: {examType}
+Minimum word target: {minimumWords}
 
 Essay:
 {essay}
@@ -32,9 +30,9 @@ INSTRUCTIONS:
 
 3) Provide your standard JSON response with fields (score, feedback).
 4) Also include a new field "correctedText" in the JSON.
-    - This "correctedText" is the corrected essay text that would score a band 8+ in the {examType} {taskType} and must be of at least 250 words. Very important.
+    - This "correctedText" is the corrected essay text that would score a band 8+ in the {examType} {taskType} and must be at least {minimumWords} words.
     - Make sure "correctedText" is rendered as HTML, broken into paragraphs (<p> ... </p>) wrapped in <p> tags.
-    - Use 4 paragraphs (introduction, first body paragraph, second body paragraph, conclusion).
+    - Use an appropriate structure for the task type. For Task 2, use 4 paragraphs (introduction, first body paragraph, second body paragraph, conclusion).
     - Ensure you paraphrase the question and use appropriate topic sentences for other paragraphs.
     - Do not apply any formatting to the text (bold, italics, etc.).
 5) Additionally, include a new field "htmlCorrections" in the JSON.
@@ -83,30 +81,31 @@ Remember:
 - Let new lines in "correctedText" and "htmlCorrections" be escape characters.
 `;
 
-const SUGGESTION_PROMPT = `You are an expert IELTS writing tutor. Help the student improve their writing in real-time.
-Current task: {taskType}
-Current text: {text}
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
-Provide brief, immediate suggestions for:
-1. Word choice improvements
-2. Grammar corrections
-3. Linking devices that could be used
-4. Ideas to develop
-5. Structure improvements
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
-Keep suggestions concise and actionable. Focus on what would help right now.`;
+function fallbackHtmlEssay(essay: string) {
+  return essay
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+    .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+    .join("");
+}
 
 export async function POST(req: Request) {
   try {
-    // NextAuth session
     const session = await getServerSession(authOptions);
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const { essay, examType, taskType, demoMode = false } = await req.json();
 
-    const { essay, examType, taskType, mode = "score" } = await req.json();
-
-    // Input validation
     if (!essay || !examType || !taskType) {
       return NextResponse.json(
         { error: "Missing required fields" },
@@ -114,26 +113,32 @@ export async function POST(req: Request) {
       );
     }
 
-    const model = new GoogleGenerativeAI(
-      process.env.GEMINI_API_KEY!
-    ).getGenerativeModel({ model: "gemini-2.0-flash-exp" });
-    //"gemini-pro"
-
-    // For live suggestions, use streaming response
-    if (mode === "suggest") {
-      const prompt = SUGGESTION_PROMPT.replace("{taskType}", taskType).replace(
-        "{text}",
-        essay
-      );
-
-      const response = await model.generateContent(prompt);
-      const stream = response.stream();
-      return streamText(stream);
+    if (!demoMode && !session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // For final scoring, use regular response
+    if (!process.env.GEMINI_API_KEY) {
+      return NextResponse.json(
+        { error: "Missing Gemini API key" },
+        { status: 500 }
+      );
+    }
+
+    const minimumWords = taskType === "task1" ? 150 : 250;
+    const model = new GoogleGenerativeAI(
+      process.env.GEMINI_API_KEY
+    ).getGenerativeModel({
+      model: GEMINI_MODEL,
+      generationConfig: {
+        responseMimeType: "application/json",
+        temperature: 0.4,
+        maxOutputTokens: 8192,
+      },
+    });
+
     const prompt = SCORING_PROMPT.replace("{taskType}", taskType)
       .replace("{examType}", examType)
+      .replaceAll("{minimumWords}", String(minimumWords))
       .replace("{essay}", essay);
 
     const result = await model.generateContent(prompt);
@@ -149,7 +154,7 @@ export async function POST(req: Request) {
 
       // Generate a unique filename using user ID and timestamp
       const timestamp = Date.now(); // Current timestamp in milliseconds
-      const filename = `response-${session.user.id}-${timestamp}.json`;
+      const filename = `response-${session?.user?.id || "demo"}-${timestamp}.json`;
 
       // Define the full file path
       const filePath = path.join(responsesDir, filename);
@@ -167,7 +172,6 @@ export async function POST(req: Request) {
     try {
       const data = extractJsonFromResponse(text);
 
-      // Validate core fields
       if (
         !data ||
         typeof data.score !== "number" ||
@@ -178,20 +182,9 @@ export async function POST(req: Request) {
         throw new Error("Invalid response structure");
       }
 
-      // "htmlCorrections" is optional but desired
-      if (!data.htmlCorrections) {
-        console.warn("Warning: AI did not return htmlCorrections.");
-        data.htmlCorrections = ""; // fallback
+      if (!data.htmlCorrections || typeof data.htmlCorrections !== "string") {
+        data.htmlCorrections = fallbackHtmlEssay(essay);
       }
-
-      // Save submission
-      // await createWritingSubmission({
-      //   userId: session.user.id,
-      //   essay,
-      //   examType,
-      //   taskType,
-      //   scoringResponse: data,
-      // });
 
       console.log("Response sent:", data);
 

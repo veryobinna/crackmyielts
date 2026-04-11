@@ -7,7 +7,7 @@
  * @throws Error if no valid JSON is found.
  */
 
-export function extractJsonFromResponse(aiText: string): any {
+export function extractJsonFromResponse(aiText: string): Record<string, unknown> {
   // Log the AI response for debugging purposes
   console.log("AI Response:", aiText);
 

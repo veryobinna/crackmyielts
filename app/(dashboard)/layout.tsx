@@ -12,7 +12,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   useEffect(() => {
