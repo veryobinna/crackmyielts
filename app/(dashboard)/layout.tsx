@@ -6,6 +6,7 @@ import Sidebar from "@/components/dashboard/Sidebar";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Menu } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function DashboardLayout({
   children,
@@ -56,12 +57,12 @@ export default function DashboardLayout({
     <div className="min-h-screen bg-background">
       <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
       {/* Mobile Header */}
-      <div className="fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-200 flex items-center px-4 md:hidden z-50">
+      <div className="fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-200 dark:border-gray-800 dark:bg-gray-950 flex items-center px-4 md:hidden z-50">
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
         >
-          <Menu className="w-5 h-5 text-gray-500" />
+          <Menu className="w-5 h-5 text-gray-500 dark:text-gray-300" />
         </button>
         <Image
           src="/logo/crackmyielts-logo.png"
@@ -70,6 +71,9 @@ export default function DashboardLayout({
           height={40}
           className="h-8 w-auto ml-4"
         />
+        <div className="ml-auto">
+          <ThemeToggle compact />
+        </div>
       </div>
       <main
         className={`transition-all duration-300 

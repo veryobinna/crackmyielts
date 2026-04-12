@@ -51,3 +51,39 @@ export interface ScoringResponse {
   feedback: Feedback;
   htmlCorrections: string;
 }
+
+export interface WritingPromptContext {
+  title: string;
+  description: string;
+  instructions?: string;
+  wordLimit?: number;
+  timeLimit?: number;
+}
+
+export interface ScoringStageEvent {
+  type: 'stage';
+  step:
+    | 'intake'
+    | 'task_response'
+    | 'coherence_and_cohesion'
+    | 'lexical_resource'
+    | 'grammatical_range'
+    | 'score_synthesis'
+    | 'rewrite_and_markup';
+  message: string;
+}
+
+export interface ScoringResultEvent {
+  type: 'result';
+  data: ScoringResponse;
+}
+
+export interface ScoringErrorEvent {
+  type: 'error';
+  message: string;
+}
+
+export type ScoringStreamEvent =
+  | ScoringStageEvent
+  | ScoringResultEvent
+  | ScoringErrorEvent;

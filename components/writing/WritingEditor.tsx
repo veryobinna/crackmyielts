@@ -3,7 +3,11 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import DOMPurify from "dompurify";
 import Image from "next/image";
-import { ScoringResponse } from "@/types/writing";
+import {
+  ScoringResponse,
+  ScoringStageEvent,
+  ScoringStreamEvent,
+} from "@/types/writing";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 import FeedbackCard from "../FeedBackCard";
@@ -11,14 +15,14 @@ import FeedbackCard from "../FeedBackCard";
 // Mock data for writing hints
 const writingHints = {
   task1: [
-    { type: "structure", text: "Start with an overview of the data/image" },
+    { type: "structure", text: "State the purpose of the letter clearly in the opening lines" },
     {
       type: "vocabulary",
-      text: "Use appropriate data reporting verbs (shows, indicates, demonstrates)",
+      text: "Match the tone to the task: formal, semi-formal, or informal",
     },
     {
       type: "grammar",
-      text: "Use past tense for historical data, present tense for current trends",
+      text: "Cover every bullet point with complete sentences and clear requests or explanations",
     },
   ],
   task2: [
@@ -27,6 +31,64 @@ const writingHints = {
     { type: "grammar", text: "Mix complex and simple sentences" },
   ],
 };
+
+const quickTips = {
+  task1: [
+    "Open with the reason for writing and keep the tone consistent throughout",
+    "Make sure you cover every bullet point in the prompt",
+    "Use clear paragraph breaks for purpose, details, and request or next step",
+    "Keep the letter direct, polite, and easy to follow",
+    "Aim for 150+ words without repeating the same point",
+  ],
+  task2: [
+    "Stay on topic and address all parts of the question",
+    "Use clear paragraph structure with topic sentences",
+    "Aim for 250+ words and develop each main idea with support",
+    "Use a mix of complex and simple sentences",
+    "Include relevant examples to strengthen your argument",
+  ],
+};
+
+function normalizeCorrectionMarkup(html: string) {
+  let normalized = html;
+
+  normalized = normalized.replace(
+    /class=(["'])correction-replace\1/g,
+    'class="error-text error-major correction-group"'
+  );
+  normalized = normalized.replace(
+    /class=(["'])correction-add\1/g,
+    'class="correction-text correction-group"'
+  );
+  normalized = normalized.replace(
+    /class=(["'])correction\1/g,
+    'class="error-text error-major correction-group"'
+  );
+
+  normalized = normalized.replace(
+    /<span([^>]*class="[^"]*error-text[^"]*"[^>]*)>/g,
+    (match, attrs: string) => {
+      if (/data-tooltip=/.test(attrs)) {
+        return `<span${attrs}>`;
+      }
+
+      return `<span${attrs} data-tooltip="Needs revision">`;
+    }
+  );
+
+  normalized = normalized.replace(
+    /<span([^>]*class="[^"]*correction-text[^"]*"[^>]*)>/g,
+    (match, attrs: string) => {
+      if (/data-tooltip=/.test(attrs)) {
+        return `<span${attrs}>`;
+      }
+
+      return `<span${attrs} data-tooltip="Suggested revision">`;
+    }
+  );
+
+  return normalized;
+}
 
 interface WritingEditorProps {
   examType: string;
@@ -39,6 +101,8 @@ interface WritingEditorProps {
     description: string;
     instructions?: string;
     imageUrl?: string;
+    wordLimit?: number;
+    timeLimit?: number;
   };
 }
 
@@ -56,6 +120,7 @@ export function WritingEditor({
   const [showCleanVersion, setShowCleanVersion] = useState(false);
   const [hideTimeDisplay, setHideTimeDisplay] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [progressEvents, setProgressEvents] = useState<ScoringStageEvent[]>([]);
   const editorRef = useRef<HTMLTextAreaElement>(null);
 
   // Initialize timer based on task type
@@ -119,6 +184,7 @@ export function WritingEditor({
 
     setIsSubmitting(true);
     setErrorMessage("");
+    setProgressEvents([]);
     try {
       const response = await fetch(submitPath, {
         method: "POST",
@@ -129,6 +195,13 @@ export function WritingEditor({
           essay,
           examType,
           taskType,
+          prompt: {
+            title: topic.title,
+            description: topic.description,
+            instructions: topic.instructions || "",
+            wordLimit: topic.wordLimit ?? (taskType === "task1" ? 150 : 250),
+            timeLimit: topic.timeLimit ?? (taskType === "task1" ? 20 : 40),
+          },
           demoMode,
         }),
       });
@@ -138,12 +211,60 @@ export function WritingEditor({
         throw new Error(data?.error || "Failed to submit essay");
       }
 
-      const data: ScoringResponse = await response.json();
+      if (!response.body) {
+        throw new Error("No response body received from the server");
+      }
 
-      // Log the feedback data to help debug
-      console.log("Feedback data:", data);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let finalResult: ScoringResponse | null = null;
 
-      setFeedback(data);
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) {
+          break;
+        }
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+
+        for (const line of lines) {
+          const trimmedLine = line.trim();
+          if (!trimmedLine) {
+            continue;
+          }
+
+          const event = JSON.parse(trimmedLine) as ScoringStreamEvent;
+
+          if (event.type === "stage") {
+            setProgressEvents((previous) => [...previous, event]);
+          } else if (event.type === "result") {
+            finalResult = event.data;
+          } else if (event.type === "error") {
+            throw new Error(event.message);
+          }
+        }
+      }
+
+      if (buffer.trim()) {
+        const event = JSON.parse(buffer.trim()) as ScoringStreamEvent;
+        if (event.type === "result") {
+          finalResult = event.data;
+        } else if (event.type === "stage") {
+          setProgressEvents((previous) => [...previous, event]);
+        } else if (event.type === "error") {
+          throw new Error(event.message);
+        }
+      }
+
+      if (!finalResult) {
+        throw new Error("Scoring finished without a final result");
+      }
+
+      console.log("Feedback data:", finalResult);
+      setFeedback(finalResult);
     } catch (error) {
       console.error("Error submitting essay:", error);
       setErrorMessage(
@@ -171,7 +292,7 @@ export function WritingEditor({
     if (!feedback?.htmlCorrections) return "";
     // **Unescape the escaped quotes**
     const unescapedHtml = feedback.htmlCorrections.replace(/\\"/g, '"');
-    return DOMPurify.sanitize(unescapedHtml);
+    return DOMPurify.sanitize(normalizeCorrectionMarkup(unescapedHtml));
   }, [feedback]);
 
   const sanitizedCorrectedText = useMemo(() => {
@@ -186,6 +307,15 @@ export function WritingEditor({
   }
 
   const hints = writingHints[taskType as keyof typeof writingHints] || [];
+  const taskQuickTips = quickTips[taskType as keyof typeof quickTips] || [];
+  const showSideProgress = isSubmitting || progressEvents.length > 0;
+  const isQuotaError = /quota limit exceeded/i.test(errorMessage);
+  const criteriaLabels = [
+    "Task response",
+    "Coherence and cohesion",
+    "Lexical resource",
+    "Grammatical range and accuracy",
+  ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
@@ -193,11 +323,6 @@ export function WritingEditor({
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Topic Section */}
         <div className="lg:col-span-3 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-          {demoMode && (
-            <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
-              Demo mode is enabled. You can try the writing flow without signing in.
-            </div>
-          )}
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-semibold text-text">{topic.title}</h2>
             <div className="flex items-center gap-4">
@@ -442,7 +567,13 @@ export function WritingEditor({
           ) : (
             <>
               {errorMessage && (
-                <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div
+                  className={`mb-4 rounded-lg px-4 py-3 text-sm ${
+                    isQuotaError
+                      ? "border border-amber-200 bg-amber-50 text-amber-800"
+                      : "border border-red-200 bg-red-50 text-red-700"
+                  }`}
+                >
                   {errorMessage}
                 </div>
               )}
@@ -466,7 +597,7 @@ export function WritingEditor({
                   onClick={handleSubmit}
                   disabled={isSubmitting || essay.trim().length === 0}
                 >
-                  {isSubmitting ? "Submitting..." : "Submit"}
+                  {isSubmitting ? "Scoring..." : "Submit"}
                 </button>
               </div>
             </>
@@ -475,70 +606,90 @@ export function WritingEditor({
 
         {/* Side Sections */}
         <div className="space-y-6">
-          {/* Writing Hints Section */}
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-            <h3 className="text-lg font-medium text-text mb-4">
-              Writing Hints
-            </h3>
-            <div className="space-y-3">
-              {hints.map((hint, index) => (
-                <div
-                  key={index}
-                  className="flex flex-col gap-2 p-3 rounded-lg bg-gray-50"
-                >
-                  <span
-                    className={`self-start px-2 py-1 rounded text-sm ${
-                      hint.type === "vocabulary"
-                        ? "bg-blue-100 text-blue-800"
-                        : hint.type === "structure"
-                        ? "bg-purple-100 text-purple-800"
-                        : "bg-green-100 text-green-800"
-                    }`}
-                  >
-                    {hint.type}
-                  </span>
-                  <p className="text-text/80 text-sm">{hint.text}</p>
+          {showSideProgress ? (
+            <>
+              <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-lg font-medium text-text">
+                    Scoring Progress
+                  </h3>
+                  {isSubmitting && (
+                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                  )}
                 </div>
-              ))}
-            </div>
-          </div>
+                <p className="mt-2 text-sm text-text/70">
+                  The evaluator is reviewing the prompt and applying the IELTS writing criteria.
+                </p>
+                <ul className="mt-4 space-y-3">
+                  {progressEvents.map((event, index) => (
+                    <li key={`${event.step}-${index}`} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                      <span className="text-sm text-text/80">{event.message}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-          {/* Quick Tips Section */}
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-            <h4 className="text-lg font-medium text-text mb-4">Quick Tips</h4>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-2">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0"></span>
-                <span className="text-sm text-text/80">
-                  Stay on topic and address all parts of the question
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0"></span>
-                <span className="text-sm text-text/80">
-                  Use clear paragraph structure with topic sentences
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0"></span>
-                <span className="text-sm text-text/80">
-                  Aim for 250+ words for Task 2, 150+ for Task 1
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0"></span>
-                <span className="text-sm text-text/80">
-                  Use a mix of complex and simple sentences
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0"></span>
-                <span className="text-sm text-text/80">
-                  Include examples to support your arguments
-                </span>
-              </li>
-            </ul>
-          </div>
+              <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <h4 className="text-lg font-medium text-text mb-4">
+                  IELTS Criteria
+                </h4>
+                <ul className="space-y-3">
+                  {criteriaLabels.map((label) => (
+                    <li key={label} className="flex items-center gap-3">
+                      <span
+                        className={`h-2.5 w-2.5 rounded-full ${
+                          feedback ? "bg-green-500" : "bg-primary"
+                        }`}
+                      />
+                      <span className="text-sm text-text/80">{label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <h3 className="text-lg font-medium text-text mb-4">
+                  Writing Hints
+                </h3>
+                <div className="space-y-3">
+                  {hints.map((hint, index) => (
+                    <div
+                      key={index}
+                      className="flex flex-col gap-2 p-3 rounded-lg bg-gray-50"
+                    >
+                      <span
+                        className={`self-start px-2 py-1 rounded text-sm ${
+                          hint.type === "vocabulary"
+                            ? "bg-blue-100 text-blue-800"
+                            : hint.type === "structure"
+                            ? "bg-purple-100 text-purple-800"
+                            : "bg-green-100 text-green-800"
+                        }`}
+                      >
+                        {hint.type}
+                      </span>
+                      <p className="text-text/80 text-sm">{hint.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <h4 className="text-lg font-medium text-text mb-4">Quick Tips</h4>
+                <ul className="space-y-3">
+                  {taskQuickTips.map((tip, index) => (
+                    <li key={index} className="flex items-start gap-2">
+                      <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                      <span className="text-sm text-text/80">{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          )}
         </div>
       </div>
       <Tooltip

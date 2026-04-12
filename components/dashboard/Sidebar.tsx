@@ -18,6 +18,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { useCallback } from "react"; // Add this import
+import ThemeToggle from "@/components/ThemeToggle";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -53,13 +54,13 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
   return (
     <>
       <aside
-        className={`fixed top-0 left-0 h-screen bg-white border-r border-gray-200 transition-all duration-300
+        className={`fixed top-0 left-0 h-screen bg-white border-r border-gray-200 dark:border-gray-800 dark:bg-gray-950 transition-all duration-300
           ${isOpen ? "md:w-64 w-64" : "md:w-20 w-0"} 
           ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
       >
         <div className="flex flex-col h-full relative">
           {/* Logo */}
-          <div className="h-16 flex items-center justify-between px-4 border-b border-gray-200">
+          <div className="h-16 flex items-center justify-between px-4 border-b border-gray-200 dark:border-gray-800">
             <Link href="/app" className="flex items-center">
               {isOpen ? (
                 <Image
@@ -81,12 +82,12 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
               {isOpen ? (
-                <ChevronLeft className="w-5 h-5 text-gray-500" />
+                <ChevronLeft className="w-5 h-5 text-gray-500 dark:text-gray-300" />
               ) : (
-                <ChevronRight className="w-5 h-5 text-gray-500 hidden md:block" />
+                <ChevronRight className="w-5 h-5 text-gray-500 dark:text-gray-300 hidden md:block" />
               )}
             </button>
           </div>
@@ -116,7 +117,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                                 ${
                                   pathname === child.href
                                     ? "bg-primary/10 text-primary"
-                                    : "text-gray-500 hover:bg-gray-100"
+                                    : "text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                                 }`}
                             >
                               <child.icon className="w-4 h-4" />
@@ -137,7 +138,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                         ${
                           pathname === item.href
                             ? "bg-primary/10 text-primary"
-                            : "text-gray-500 hover:bg-gray-100"
+                            : "text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                         }`}
                     >
                       <item.icon className="w-5 h-5" />
@@ -150,13 +151,14 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
           </nav>
 
           {/* Logout */}
-          <div className="p-4 border-t border-gray-200">
+          <div className="p-4 border-t border-gray-200 dark:border-gray-800 space-y-3">
+            {isOpen ? <ThemeToggle /> : <ThemeToggle compact />}
             <button
               onClick={() => {
                 handleMobileLinkClick();
                 signOut();
               }}
-              className={`flex items-center px-3 py-2 text-sm font-medium rounded-lg text-gray-500 hover:bg-gray-100 transition-colors w-full
+              className={`flex items-center px-3 py-2 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors w-full
                 ${isOpen ? "justify-start" : "justify-center"}`}
             >
               <LogOut className="w-5 h-5" />

@@ -9,11 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: '#58CC02',
-        secondary: '#FFFFFF',
-        accent: '#FFD700',
-        background: '#F5F5F5',
-        text: '#333333',
+        primary: 'rgb(var(--color-primary) / <alpha-value>)',
+        secondary: 'rgb(var(--color-secondary) / <alpha-value>)',
+        accent: 'rgb(var(--color-accent) / <alpha-value>)',
+        background: 'rgb(var(--color-background) / <alpha-value>)',
+        text: 'rgb(var(--color-foreground) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Roboto', 'sans-serif'],
