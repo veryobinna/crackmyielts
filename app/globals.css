@@ -3,15 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: 88 204 2;
+  --color-secondary: 255 255 255;
+  --color-accent: 255 215 0;
+  --color-background: 245 245 245;
+  --color-foreground: 23 23 23;
+  --background: rgb(var(--color-background));
+  --foreground: rgb(var(--color-foreground));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --color-background: 3 7 18;
+  --color-foreground: 229 231 235;
+  --background: rgb(var(--color-background));
+  --foreground: rgb(var(--color-foreground));
 }
 
 @keyframes fadeIn {
@@ -40,6 +45,54 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.dark .bg-white {
+  background-color: #111827 !important;
+}
+
+.dark .bg-white\/80 {
+  background-color: rgba(17, 24, 39, 0.82) !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #1f2937 !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #111827 !important;
+}
+
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: #374151 !important;
+}
+
+.dark .text-gray-400 {
+  color: #9ca3af !important;
+}
+
+.dark .text-gray-500,
+.dark .text-gray-600 {
+  color: #d1d5db !important;
+}
+
+.dark .text-text\/60 {
+  color: rgba(229, 231, 235, 0.6) !important;
+}
+
+.dark .text-text\/70 {
+  color: rgba(229, 231, 235, 0.7) !important;
+}
+
+.dark .text-text\/80 {
+  color: rgba(229, 231, 235, 0.8) !important;
+}
+
+.dark .shadow-sm,
+.dark .shadow-lg,
+.dark .shadow-xl {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
 }
 
 /* Add to your global CSS or component styles */

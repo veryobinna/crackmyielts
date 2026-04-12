@@ -3,12 +3,33 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
+import { usePathname } from 'next/navigation'
+import ThemeToggle from './ThemeToggle'
+import { useTheme } from '@/context/ThemeContext'
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+  const isDemoRoute = pathname.startsWith('/demo')
+  const primaryLinks = isDemoRoute
+    ? [{ label: 'Home', href: '/' }]
+    : [
+        { label: 'Features', href: '#features' },
+        { label: 'Testimonials', href: '#testimonials' },
+        { label: 'FAQ', href: '#faq' },
+        { label: 'Demo', href: '/demo' },
+      ]
 
   return (
-    <nav className="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-200">
+    <nav
+      className={`fixed w-full backdrop-blur-md z-50 border-b ${
+        isDark
+          ? 'border-gray-800 bg-gray-950/80'
+          : 'border-gray-200 bg-white/80'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -24,10 +45,16 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link href="#features" className="text-text hover:text-primary transition-colors">Features</Link>
-            <Link href="#testimonials" className="text-text hover:text-primary transition-colors">Testimonials</Link>
-            <Link href="#faq" className="text-text hover:text-primary transition-colors">FAQ</Link>
-            <Link href="/demo" className="text-text hover:text-primary transition-colors">Demo</Link>
+            {primaryLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-text hover:text-primary transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <ThemeToggle />
             <Link 
               href="/auth/login" 
               className="text-primary hover:text-primary/80 transition-colors"
@@ -43,7 +70,8 @@ export default function Navigation() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle compact />
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="text-text p-2"
@@ -66,35 +94,26 @@ export default function Navigation() {
       {/* Mobile Navigation */}
       {isMenuOpen && (
         <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-b border-gray-200">
-            <Link 
-              href="#features"
-              className="block px-3 py-2 text-text hover:text-primary transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Features
-            </Link>
-            <Link 
-              href="#testimonials"
-              className="block px-3 py-2 text-text hover:text-primary transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Testimonials
-            </Link>
-            <Link 
-              href="#faq"
-              className="block px-3 py-2 text-text hover:text-primary transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              FAQ
-            </Link>
-            <Link 
-              href="/demo"
-              className="block px-3 py-2 text-text hover:text-primary transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Demo
-            </Link>
+          <div
+            className={`px-2 pt-2 pb-3 space-y-1 border-b ${
+              isDark
+                ? 'border-gray-800 bg-gray-950'
+                : 'border-gray-200 bg-white'
+            }`}
+          >
+            {primaryLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="block px-3 py-2 text-text hover:text-primary transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="px-3 py-2">
+              <ThemeToggle />
+            </div>
             <Link 
               href="/auth/login"
               className="block px-3 py-2 text-primary hover:text-primary/80 transition-colors"
