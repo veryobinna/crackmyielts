@@ -1,3 +1,5 @@
+import type { LetterTone, PromptChecklistItem } from "@/types/writing";
+
 // Types for writing topics
 export interface WritingTopic {
   id: string
@@ -5,6 +7,8 @@ export interface WritingTopic {
   category: string
   description: string
   difficulty: 'easy' | 'medium' | 'hard'
+  tone?: LetterTone
+  checklist?: PromptChecklistItem[]
   sampleAnswer?: string
 }
 
@@ -34,6 +38,21 @@ const task1Topics: TopicCategory[] = [
         category: 'Formal',
         description: 'Write to a hotel manager about a noisy room and request action.',
         difficulty: 'medium',
+        tone: 'formal',
+        checklist: [
+          {
+            label: 'Explain why you are writing to the manager',
+            keywords: ['writing', 'manager', 'hotel', 'room', 'stay'],
+          },
+          {
+            label: 'Describe the noise problem and how it affected you',
+            keywords: ['noise', 'loud', 'sleep', 'night', 'disturb'],
+          },
+          {
+            label: 'State what action you want the hotel to take',
+            keywords: ['request', 'move', 'change', 'refund', 'action', 'solution'],
+          },
+        ],
       },
       {
         id: 'course-information',
@@ -41,6 +60,21 @@ const task1Topics: TopicCategory[] = [
         category: 'Formal',
         description: 'Write to a training center asking for details about a course you want to join.',
         difficulty: 'easy',
+        tone: 'formal',
+        checklist: [
+          {
+            label: 'Introduce yourself and explain your interest in the course',
+            keywords: ['course', 'interested', 'join', 'training', 'program'],
+          },
+          {
+            label: 'Ask for key details such as dates, fees, or schedule',
+            keywords: ['date', 'fees', 'schedule', 'cost', 'start'],
+          },
+          {
+            label: 'Request information about how to apply',
+            keywords: ['apply', 'application', 'register', 'enrol', 'enroll'],
+          },
+        ],
       },
     ],
   },
@@ -55,6 +89,21 @@ const task1Topics: TopicCategory[] = [
         category: 'Semi-formal',
         description: 'Write to your landlord about a maintenance problem in your apartment.',
         difficulty: 'medium',
+        tone: 'semi-formal',
+        checklist: [
+          {
+            label: 'Explain what the maintenance problem is',
+            keywords: ['problem', 'repair', 'apartment', 'maintenance', 'issue'],
+          },
+          {
+            label: 'Describe how it is affecting you',
+            keywords: ['affect', 'difficulty', 'water', 'heating', 'living'],
+          },
+          {
+            label: 'Ask your landlord to fix it or suggest next steps',
+            keywords: ['fix', 'repair', 'send', 'please', 'arrange'],
+          },
+        ],
       },
       {
         id: 'workplace-schedule',
@@ -62,6 +111,21 @@ const task1Topics: TopicCategory[] = [
         category: 'Semi-formal',
         description: 'Write to your manager requesting a temporary change to your work hours.',
         difficulty: 'hard',
+        tone: 'semi-formal',
+        checklist: [
+          {
+            label: 'Explain why you need a temporary change',
+            keywords: ['temporary', 'change', 'schedule', 'hours', 'need'],
+          },
+          {
+            label: 'Describe the new arrangement you are requesting',
+            keywords: ['request', 'hours', 'shift', 'work from', 'arrangement'],
+          },
+          {
+            label: 'Show how you will keep your work responsibilities covered',
+            keywords: ['responsibilities', 'complete', 'cover', 'work', 'tasks'],
+          },
+        ],
       },
     ],
   },
@@ -76,6 +140,21 @@ const task1Topics: TopicCategory[] = [
         category: 'Informal',
         description: 'Write to a friend about your upcoming visit and ask for suggestions.',
         difficulty: 'easy',
+        tone: 'informal',
+        checklist: [
+          {
+            label: 'Tell your friend about your upcoming visit',
+            keywords: ['visit', 'coming', 'trip', 'arrive', 'stay'],
+          },
+          {
+            label: 'Give a few details about your plans or timing',
+            keywords: ['weekend', 'days', 'plan', 'date', 'time'],
+          },
+          {
+            label: 'Ask for suggestions about what to do or bring',
+            keywords: ['suggest', 'recommend', 'advice', 'bring', 'do'],
+          },
+        ],
       },
       {
         id: 'thank-you-letter',
@@ -83,6 +162,21 @@ const task1Topics: TopicCategory[] = [
         category: 'Informal',
         description: 'Write to a relative thanking them for hosting you during a recent trip.',
         difficulty: 'hard',
+        tone: 'informal',
+        checklist: [
+          {
+            label: 'Thank your relative for the visit or hospitality',
+            keywords: ['thank', 'thanks', 'grateful', 'hospitality', 'hosting'],
+          },
+          {
+            label: 'Mention what you enjoyed most about the trip',
+            keywords: ['enjoyed', 'trip', 'stay', 'time', 'visit'],
+          },
+          {
+            label: 'Suggest staying in touch or meeting again',
+            keywords: ['again', 'see', 'visit', 'soon', 'stay in touch'],
+          },
+        ],
       },
     ],
   },
@@ -101,6 +195,11 @@ const task2Topics: TopicCategory[] = [
         category: 'Opinion',
         description: 'Do you think online learning will eventually replace traditional classroom education?',
         difficulty: 'medium',
+        checklist: [
+          { label: 'Answer the question directly and make your position clear' },
+          { label: 'Develop your main reasons in separate paragraphs' },
+          { label: 'Use examples or explanations to support your position' },
+        ],
       },
       {
         id: 'opinion-2',
@@ -108,6 +207,11 @@ const task2Topics: TopicCategory[] = [
         category: 'Opinion',
         description: 'Social media has made communication easier but relationships more superficial. Do you agree or disagree?',
         difficulty: 'medium',
+        checklist: [
+          { label: 'State whether you agree, disagree, or partly agree' },
+          { label: 'Develop your argument with clear reasons' },
+          { label: 'Support the discussion with relevant examples' },
+        ],
       },
     ],
   },
@@ -122,6 +226,11 @@ const task2Topics: TopicCategory[] = [
         category: 'Discussion',
         description: 'Some people think working from home is more productive, while others believe it reduces team collaboration. Discuss both views.',
         difficulty: 'medium',
+        checklist: [
+          { label: 'Discuss both views clearly' },
+          { label: 'Organize the response logically by viewpoint' },
+          { label: 'Include your own position if it strengthens the answer' },
+        ],
       },
     ],
   },
@@ -136,6 +245,11 @@ const task2Topics: TopicCategory[] = [
         category: 'Advantages/Disadvantages',
         description: 'What are the advantages and disadvantages of living in big cities?',
         difficulty: 'easy',
+        checklist: [
+          { label: 'Cover both advantages and disadvantages' },
+          { label: 'Group similar ideas into clear paragraphs' },
+          { label: 'Support each point with an explanation or example' },
+        ],
       },
     ],
   },
@@ -150,6 +264,11 @@ const task2Topics: TopicCategory[] = [
         category: 'Problems/Solutions',
         description: 'What problems does traffic congestion cause and what solutions can you suggest?',
         difficulty: 'hard',
+        checklist: [
+          { label: 'Explain the main problems caused by traffic congestion' },
+          { label: 'Suggest practical solutions' },
+          { label: 'Connect solutions to the problems you identified' },
+        ],
       },
     ],
   },

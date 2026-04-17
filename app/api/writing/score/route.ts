@@ -21,8 +21,12 @@ const CONTEXT_TEMPLATE = `You are evaluating an IELTS General Training writing r
 
 Task Type: {taskType}
 Prompt title: {title}
+Prompt category: {category}
 Prompt description: {description}
 Prompt instructions: {instructions}
+Expected tone: {tone}
+Prompt checklist:
+{checklist}
 Minimum word target: {minimumWords}
 Essay word count: {wordCount}
 
@@ -38,6 +42,9 @@ You must assess all four IELTS Writing criteria:
 - Coherence and Cohesion
 - Lexical Resource
 - Grammatical Range and Accuracy
+
+When evaluating Task Response, judge the essay against the exact prompt and checklist.
+When the expected tone is provided, judge whether the response maintains that tone appropriately.
 
 Return valid JSON only:
 {
@@ -112,6 +119,17 @@ interface CriterionResult extends FeedbackCategory {
   issues: string[];
 }
 
+interface PromptContextTokens {
+  title: string;
+  category: string;
+  description: string;
+  instructions: string;
+  tone: string;
+  checklist: string;
+  minimumWords: number;
+  wordCount: number;
+}
+
 function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
@@ -153,7 +171,15 @@ function normalizeHtmlCorrections(html: string) {
         return `<span${attrs}>`;
       }
 
-      return `<span${attrs} data-tooltip="Needs revision">`;
+      if (/error-critical/.test(attrs)) {
+        return `<span${attrs} data-tooltip="High-impact issue affecting accuracy or meaning">`;
+      }
+
+      if (/error-minor/.test(attrs)) {
+        return `<span${attrs} data-tooltip="Minor wording, grammar, or clarity issue">`;
+      }
+
+      return `<span${attrs} data-tooltip="Main wording, grammar, or tone issue to revise">`;
     }
   );
 
@@ -230,13 +256,19 @@ function buildPromptContext(
   prompt: WritingPromptContext,
   essay: string,
   taskType: string
-) {
+): PromptContextTokens {
   const minimumWords = prompt.wordLimit ?? (taskType === "task1" ? 150 : 250);
 
   return {
     title: prompt.title || "Selected prompt",
+    category: prompt.category || "",
     description: prompt.description || "",
     instructions: prompt.instructions || "",
+    tone: prompt.tone || "not specified",
+    checklist:
+      prompt.checklist?.length
+        ? prompt.checklist.map((item) => `- ${item.label}`).join("\n")
+        : "- Answer the question directly and develop your ideas clearly.",
     minimumWords,
     wordCount: countWords(essay),
   };

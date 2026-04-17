@@ -1,4 +1,9 @@
+export type LetterTone = "formal" | "semi-formal" | "informal";
 
+export interface PromptChecklistItem {
+  label: string;
+  keywords?: string[];
+}
 
 export interface WritingFeedback {
   grammar: string
@@ -52,12 +57,31 @@ export interface ScoringResponse {
   htmlCorrections: string;
 }
 
+export interface RecentWritingAttempt {
+  id: string;
+  topicId: string;
+  topicTitle: string;
+  taskType: string;
+  score: number;
+  createdAt: string;
+  criteria: {
+    taskResponse: number;
+    coherenceAndCohesion: number;
+    lexicalResource: number;
+    grammaticalRange: number;
+  };
+}
+
 export interface WritingPromptContext {
+  topicId?: string;
   title: string;
+  category?: string;
   description: string;
   instructions?: string;
   wordLimit?: number;
   timeLimit?: number;
+  tone?: LetterTone;
+  checklist?: PromptChecklistItem[];
 }
 
 export interface ScoringStageEvent {

@@ -114,6 +114,11 @@ export function WritingTopicSelection({
                         <h4 className="font-medium text-text group-hover:text-primary">
                           {topic.title}
                         </h4>
+                        {topic.tone && (
+                          <span className="text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-800">
+                            {topic.tone}
+                          </span>
+                        )}
                         <span className={`text-xs px-2 py-1 rounded-full ${getDifficultyColor(topic.difficulty)}`}>
                           {topic.difficulty}
                         </span>
